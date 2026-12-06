@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>December 13 • Chapter 25 — Happy Birthday, Hrishika</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js & GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05070d',
+            champagne: '#f5e6c8',
+            gold: '#fbbf24',
+            silver: '#e2e8f0',
+          },
+          fontFamily: {
+            cormorant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            playfair: ['"Playfair Display"', 'Georgia', 'serif'],
+            vibes: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE MIDNIGHT OBSIDIAN, SILVER MOONLIGHT & CHAMPAGNE-GOLD THEME
+       ===================================================================== */
+    html, body {
+      background-color: #05070d;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .lunar-glow {
+      text-shadow: 0 0 26px rgba(248, 250, 252, 0.34), 0 0 8px rgba(245, 230, 200, 0.22);
+    }
+
+    .gold-glow {
+      text-shadow: 0 0 24px rgba(251, 191, 36, 0.45), 0 0 10px rgba(245, 158, 11, 0.28);
+    }
+
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065) 0%, rgba(12, 16, 28, 0.62) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+    }
+
+
+
+    /* Inline chibi story art: preserve the artwork's complete baked-in frame. */
+    .story-art-frame {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid rgba(226, 232, 240, 0.35);
+      border-radius: 1.5rem;
+      background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(5,7,13,0.92));
+      box-shadow: 0 20px 48px rgba(0,0,0,0.42), 0 0 24px rgba(245,230,200,0.07);
+    }
+    .story-art-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1376 / 768;
+      object-fit: contain;
+    }
+    .chibi-pose-card { overflow:hidden; margin:1.1rem auto; border:1px solid rgba(245,230,200,0.3); border-radius:1.1rem; background:#060810; box-shadow:0 10px 30px rgba(0,0,0,0.34), 0 0 20px rgba(245,230,200,0.08); }
+    .chibi-pose-card img { display:block; width:100%; height:100%; object-fit:contain; }
+    .chibi-pose-card figcaption { padding:0.45rem 0.6rem 0.55rem; color:rgba(245,230,200,0.86); font:500 0.75rem/1.4 'Plus Jakarta Sans',system-ui,sans-serif; letter-spacing:0.07em; text-align:center; text-transform:uppercase; }
+    .melody-pose { width:min(100%, 11rem); aspect-ratio:390 / 360; }
+    .coffee-pose { width:min(100%, 9.2rem); aspect-ratio:255 / 370; animation:chibiFloat 4.2s ease-in-out infinite; transition:opacity 280ms ease; }
+    .coffee-pose-hidden { visibility:hidden; opacity:0; animation:none; }
+    .identity-pose-card { width:min(100%, 8.25rem); aspect-ratio:295 / 325; transition:transform 420ms cubic-bezier(0.22,1,0.36,1), box-shadow 420ms ease; }
+    .wish-pose { width:min(100%, 9.5rem); aspect-ratio:290 / 340; }
+    .identity-voice-card:hover .identity-pose-card { transform:translateY(-5px) scale(1.045); box-shadow:0 0 30px rgba(251,191,36,0.22); }
+    @keyframes chibiFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .coffee-pose { animation:none; } .identity-pose-card { transition:none; } }
+
+    .story-art-frame figcaption {
+      padding: 0.7rem 1rem 0.85rem;
+      color: rgba(226,232,240,0.82);
+      font: italic 1.08rem/1.35 'Cormorant Garamond', Georgia, serif;
+      text-align: center;
+    }
+    .story-art-single { width: min(100%, 64rem); margin: 0 auto 1rem; }
+    .story-art-trio, .story-art-pair {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 86%;
+      grid-template-columns: none;
+      gap: 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      padding: 0 0.25rem 0.75rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .story-art-trio > .story-art-frame, .story-art-pair > .story-art-frame { scroll-snap-align: center; }
+    .story-art-swipe-hint { margin: 0.25rem 0 0; color: rgba(226,232,240,0.7); font: 500 0.72rem/1.4 'Plus Jakarta Sans',system-ui,sans-serif; text-align: center; letter-spacing: 0.04em; }
+    @media (min-width: 720px) {
+      .story-art-trio, .story-art-pair { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; overflow: visible; scroll-snap-type: none; padding: 0; }
+      .story-art-trio .story-art-frame:last-child { grid-column: 1 / -1; width: min(100%, 42rem); justify-self: center; }
+      .story-art-swipe-hint { display: none; }
+    }
+    @media (min-width: 1100px) {
+      .story-art-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .story-art-trio .story-art-frame:last-child { grid-column: auto; width: auto; }
+    }
+    .story-art-trio:focus-visible, .story-art-pair:focus-visible { outline: 2px solid rgba(245,230,200,0.75); outline-offset: 4px; border-radius: 1rem; }
+    .welcome-chibi-medallion {
+      width: clamp(5.5rem, 23vw, 7.25rem);
+      aspect-ratio: 1;
+      margin: 1rem auto 0;
+      overflow: hidden;
+      border: 3px solid rgba(245,230,200,0.86);
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 0 28px rgba(245,230,200,0.2), 0 0 0 5px rgba(255,255,255,0.06);
+    }
+    .welcome-chibi-medallion img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    @media (max-width: 420px) {
+      .story-art-frame { border-radius: 1.1rem; }
+      .story-art-frame figcaption { padding: 0.6rem 0.75rem 0.7rem; font-size: 1rem; }
+    }
+
+    .glass-pill {
+      background: rgba(8, 11, 20, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* =====================================================================
+       LUXURY MIDNIGHT-VELVET & CHAMPAGNE-SILVER GIFT BOX
+       ===================================================================== */
+    .gift-stage {
+      perspective: 1100px;
+    }
+
+    .gift-float {
+      animation: luxuryFloat 4.4s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes luxuryFloat {
+      0%, 100% { transform: translateY(0px) rotateY(-5deg); }
+      50% { transform: translateY(-10px) rotateY(5deg); }
+    }
+
+    .gift-lid-group {
+      transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.8s ease;
+      transform-origin: bottom center;
+    }
+
+    .gift-unwrapped .gift-lid-group {
+      transform: translateY(-96px) rotateX(38deg) rotateZ(-14deg) scale(0.9);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gift-crest-reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.9);
+      transition: opacity 0.85s ease 0.25s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    .gift-unwrapped .gift-crest-reveal {
+      opacity: 1;
+      transform: translateY(-14px) scale(1);
+    }
+
+    /* =====================================================================
+       3D FLIP CARDS (H-R-I-S-H-I-K-A)
+       ===================================================================== */
+    .flip-scene {
+      perspective: 1100px;
+      outline: none;
+    }
+
+    .acrostic-card {
+      background: linear-gradient(145deg, rgba(8, 10, 16, 0.82), rgba(2, 3, 7, 0.72));
+      border-color: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px rgba(255,255,255,0.08);
+    }
+
+    .flip-scene:focus-visible .flip-inner {
+      outline: 2px solid rgba(245, 230, 200, 0.8);
+      outline-offset: 4px;
+      border-radius: 1.5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flip-inner { transition-duration: 0.01ms; }
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-scene.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    @media (hover: hover) {
+      .flip-scene:hover .flip-inner {
+        transform: rotateY(180deg);
+      }
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* =====================================================================
+       WARM GOLDEN CANDLE FLAMES, SMOKE, CAKE SLICE & CURVED SKY LANTERNS
+       ===================================================================== */
+    @keyframes candleFlicker {
+      0% { transform: scale(0.94, 0.98) rotate(-2deg); }
+      35% { transform: scale(1.06, 1.05) rotate(2deg); }
+      70% { transform: scale(0.97, 1.02) rotate(-1.5deg); }
+      100% { transform: scale(1.04, 0.96) rotate(1.5deg); }
+    }
+
+    .flame-group {
+      transform-origin: 50% 90%;
+      animation: candleFlicker 0.85s ease-in-out infinite alternate;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .flame-group.extinguished {
+      opacity: 0;
+      transform: scale(0.1) translateY(-12px);
+      animation: none;
+    }
+
+    @keyframes smokeDrift {
+      0% { opacity: 0.75; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-44px) scale(1.9); }
+    }
+
+    .smoke-puff {
+      opacity: 0;
+    }
+
+    .smoke-puff.active {
+      animation: smokeDrift 2.2s ease-out forwards;
+    }
+
+    /* Step 2: Lock touch-action during cake swipe so finger drag never fights page scroll */
+    #cakeStageContainer.is-cutting-mode {
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #cakeStageContainer.is-cutting-mode:active {
+      cursor: grabbing;
+    }
+
+    @keyframes knifeBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .knife-idle-hint {
+      animation: knifeBob 1.6s ease-in-out infinite;
+    }
+
+    #cakeSliceGroup {
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cake-sliced #cakeSliceGroup {
+      transform: translate(38px, 16px) rotate(4.5deg);
+    }
+
+    /* Curved S-Drift Ascent Keyframes for Sky Lanterns (Left & Right Lunar Corridors) */
+    @keyframes lanternCurvedAscent {
+      0% {
+        opacity: 0;
+        transform: translate3d(-50%, 0px, 0) rotate(var(--tilt-start, -4deg)) scale(var(--lantern-scale, 0.85));
+      }
+      10% {
+        opacity: 0.96;
+      }
+      35% {
+        transform: translate3d(calc(-50% + var(--sway-a, 24px)), -26vh, 0) rotate(var(--tilt-mid, 4deg)) scale(calc(var(--lantern-scale, 0.85) * 0.86));
+      }
+      70% {
+        opacity: 0.9;
+        transform: translate3d(calc(-50% + var(--sway-b, -20px)), -56vh, 0) rotate(var(--tilt-start, -3deg)) scale(calc(var(--lantern-scale, 0.85) * 0.64));
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(calc(-50% + var(--sway-c, 16px)), -88vh, 0) rotate(var(--tilt-end, 3deg)) scale(calc(var(--lantern-scale, 0.85) * 0.42));
+      }
+    }
+
+    .sky-lantern-node,
+    .wish-lantern {
+      will-change: transform, opacity;
+      animation: lanternCurvedAscent var(--ascend-dur, 8.8s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes innerFlameCore {
+      0%, 100% { transform: translateX(-50%) scale(0.92, 0.96); opacity: 0.85; }
+      50% { transform: translateX(-50%) scale(1.08, 1.06); opacity: 1; }
+    }
+
+    .lantern-candle-core {
+      animation: innerFlameCore 0.9s ease-in-out infinite;
+    }
+
+    /* Audio Equalizer Bars */
+    .eq-bar {
+      animation: eqPulse 1.3s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.35s; }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.5; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #05070d; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-[#05070d] text-slate-50 relative selection:bg-amber-300/25 selection:text-white">
+
+  <!-- =======================================================================
+       1. PERSISTENT THREE.JS 3D FULL MOON, STARFIELD & CELESTIAL BALLOONS
+       ======================================================================= -->
+  <canvas id="threeMoonCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- =======================================================================
+       2. TOP-LAYER FLOATING SKY LANTERN OVERLAY (Z-INDEX: 9999 ABOVE ALL UI)
+       ======================================================================= -->
+  <div id="lantern-sky-overlay" style="position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; overflow: hidden;"></div>
+
+  <!-- =======================================================================
+       3. SILVER & GOLD FIREWORKS / SPARKLES OVERLAY CANVAS
+       ======================================================================= -->
+  <canvas id="fireworksCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+  <!-- =======================================================================
+       4. STICKY TOP NAVIGATION BAR (VERSION SWITCHER + CHANGELOG + CONTROLS)
+       ======================================================================= -->
+  <header class="fixed top-3 inset-x-0 z-30 px-3 sm:px-6 pointer-events-none">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+
+      <!-- Right: Microphone Status & Ambient Melody Controls -->
+      <div class="pointer-events-auto flex items-center gap-2">
+        <button
+          id="topMicPill"
+          type="button"
+          class="glass-pill min-h-[42px] px-3 py-1.5 rounded-full inline-flex items-center gap-2 text-xs font-medium text-slate-200 hover:bg-white/15 transition-all cursor-pointer"
+        >
+          <span id="topMicDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="topMicText">Tap Mode</span>
+        </button>
+
+        <button
+          id="topMusicPill"
+          type="button"
+          class="glass-pill min-h-[42px] px-3 py-1.5 rounded-full inline-flex items-center gap-2 text-xs font-medium text-slate-200 hover:bg-white/15 transition-all cursor-pointer"
+        >
+          <span id="topMusicDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="topMusicText">Ambient Melody: Off</span>
+        </button>
+
+      </div>
+    </div>
+
+  </header>
+
+  <!-- =======================================================================
+       5. UPFRONT WELCOME, MIC & AMBIENT MELODY MODAL ("Welcome, Hrishirich")
+       ======================================================================= -->
+  <div
+    id="welcomeGateModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcomeModalHeading"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-[#05070d]/88 backdrop-blur-xl p-4"
+  >
+    <div class="w-full max-w-lg max-h-[calc(100vh-2rem)] glass-panel rounded-3xl p-6 sm:p-10 text-center border border-white/20 relative overflow-y-auto overflow-x-hidden overscroll-contain">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-amber-200/12 blur-3xl pointer-events-none"></div>
+
+      <span class="inline-block text-[11px] uppercase tracking-[0.26em] text-champagne/90 font-medium">
+        DECEMBER 13 • CHAPTER 25
+      </span>
+
+      <h1
+        id="welcomeModalHeading"
+        class="font-playfair font-bold text-white lunar-glow mt-3"
+        style="font-size: clamp(2.1rem, 5vw, 3rem);"
+      >
+        Welcome, Hrishirich
+      </h1>
+
+      <figure class="welcome-chibi-medallion" aria-label="Hrishika's chibi portrait">
+        <img src="assets/chibi-master.png" alt="Chibi illustration of Hrishika with long dark hair, wearing a charcoal outfit." width="1024" height="1024" decoding="async" />
+      </figure>
+
+      <p class="font-cormorant italic text-xl sm:text-2xl text-slate-200/90 mt-3 leading-relaxed">
+        Enable your microphone and ambient melody now so your birthday candles, celebration song, and lunar surprises respond effortlessly.
+      </p>
+
+      <div class="mt-7 flex flex-col gap-3">
+        <button
+          id="enterWithMicBtn"
+          type="button"
+          class="min-h-[52px] w-full px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#f5e6c8] via-white to-[#f5e6c8] text-[#05070d] hover:brightness-105 active:scale-[0.99] font-semibold text-sm tracking-wide shadow-[0_0_32px_rgba(245,230,200,0.35)] transition-all cursor-pointer"
+        >
+          Enter with Mic &amp; Ambient Melody ✨
+        </button>
+
+        <button
+          id="enterWithoutMicBtn"
+          type="button"
+          class="min-h-[46px] w-full px-5 py-2.5 rounded-2xl bg-white/[0.05] hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+        >
+          Enter in Tap Mode
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       6. MAIN SCROLLABLE STORY CONTENT (Z-20 ABOVE LANTERNS & 3D MOON)
+       ======================================================================= -->
+  <main class="relative z-20">
+
+    <!-- =====================================================================
+         SECTION 1: HERO & LUXURY MIDNIGHT-VELVET GIFT BOX REVEAL
+         ===================================================================== -->
+    <section id="heroSection" class="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-16 text-center">
+      <div class="max-w-4xl mx-auto w-full flex flex-col items-center">
+
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-[11px] uppercase tracking-[0.24em] text-champagne mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+          <span>DECEMBER 13 • CHAPTER 25</span>
+        </div>
+
+        <h2
+          class="font-vibes text-white lunar-glow leading-[1.12]"
+          style="font-size: clamp(3.3rem, 8vw, 6.4rem);"
+        >
+          Happy Birthday, Hrishika
+        </h2>
+
+        <p class="font-cormorant italic text-xl sm:text-2xl text-slate-200/90 max-w-xl mx-auto mt-2">
+          “Under the December full moon, a chapter crafted exclusively for Hrishirich.”
+        </p>
+
+        <!-- Interactive Luxury Midnight-Velvet & Champagne-Silver Gift Box -->
+        <div id="luxuryGiftStage" class="gift-stage relative my-8 sm:my-10 flex flex-col items-center">
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-amber-300/15 via-white/15 to-transparent blur-2xl animate-pulse pointer-events-none"></div>
+
+          <!-- Revealed Crest on Unwrap -->
+          <div id="unwrappedCrest" class="gift-crest-reveal mb-2 px-5 py-2.5 rounded-2xl glass-panel border border-amber-300/40 shadow-[0_0_35px_rgba(251,191,36,0.28)]">
+            <span class="block text-[10px] uppercase tracking-[0.28em] text-amber-300 font-semibold">
+              Chapter Unlocked
+            </span>
+            <span class="font-playfair font-bold text-base sm:text-xl tracking-[0.14em] text-white gold-glow">
+              CHAPTER 25 • THE HRISHIRICH ERA
+            </span>
+          </div>
+
+          <div
+            id="giftBoxTrigger"
+            role="button"
+            tabindex="0"
+            aria-label="Tap the Gift Box to Unwrap Chapter 25"
+            class="gift-float relative flex flex-col items-center cursor-pointer select-none group"
+          >
+            <!-- Lid + Champagne-Silver Satin Bow -->
+            <div class="gift-lid-group relative z-20 flex flex-col items-center -mb-1">
+              <div class="flex items-center justify-center">
+                <div class="w-10 h-6 rounded-full border-2 border-[#f5e6c8] bg-gradient-to-tr from-slate-200/20 to-amber-100/35 -rotate-25 -mr-1.5 shadow-md"></div>
+                <div class="w-4 h-4 rounded-full bg-gradient-to-br from-white to-[#f5e6c8] shadow-[0_0_16px_rgba(255,255,255,0.9)] z-10"></div>
+                <div class="w-10 h-6 rounded-full border-2 border-[#f5e6c8] bg-gradient-to-tl from-slate-200/20 to-amber-100/35 rotate-25 -ml-1.5 shadow-md"></div>
+              </div>
+              <div class="w-44 sm:w-52 h-8 rounded-xl bg-gradient-to-b from-[#1e263b] via-[#121726] to-[#0a0d17] border border-slate-200/45 shadow-[0_12px_28px_rgba(0,0,0,0.8)] relative overflow-hidden">
+                <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-6 bg-gradient-to-r from-slate-200 via-[#f5e6c8] to-slate-200"></div>
+              </div>
+            </div>
+
+            <!-- Midnight-Velvet Box Base -->
+            <div class="relative z-10 w-40 sm:w-48 h-28 sm:h-32 rounded-b-2xl bg-gradient-to-b from-[#171d2e] via-[#0e1320] to-[#070a12] border border-slate-200/35 shadow-[0_28px_60px_rgba(0,0,0,0.9)] overflow-hidden flex items-center justify-center group-hover:border-amber-200/60 transition-colors">
+              <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-6 bg-gradient-to-r from-slate-200 via-[#f5e6c8] to-slate-200 shadow-[0_0_18px_rgba(245,230,200,0.45)]"></div>
+              <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-5 bg-gradient-to-b from-slate-200 via-[#f5e6c8] to-slate-200 opacity-95"></div>
+              <div class="relative z-10 w-11 h-11 rounded-full bg-[#090d16] border-2 border-[#f5e6c8] flex items-center justify-center shadow-[0_0_20px_rgba(245,230,200,0.5)]">
+                <span class="font-playfair font-bold text-sm text-champagne tracking-wider">25</span>
+              </div>
+            </div>
+
+            <!-- Glowing Lunar Pedestal -->
+            <div class="w-56 sm:w-64 h-4 -mt-1 rounded-full bg-gradient-to-r from-transparent via-amber-100/50 to-transparent blur-[2px] shadow-[0_0_30px_rgba(245,230,200,0.45)]"></div>
+          </div>
+
+          <button
+            id="unwrapChapterBtn"
+            type="button"
+            class="mt-6 min-h-[48px] px-7 py-3 rounded-full bg-white/10 hover:bg-white hover:text-[#05070d] border border-white/30 text-xs sm:text-sm font-medium tracking-wide text-white transition-all shadow-[0_0_28px_rgba(255,255,255,0.16)] cursor-pointer"
+          >
+            Tap the Gift Box to Unwrap Chapter 25 ✨
+          </button>
+        </div>
+
+        </div>
+    </section>
+
+    <section class="py-5 sm:py-8 px-4" aria-label="Moonlit opening scene">
+      <figure class="story-art-frame story-art-single">
+        <img src="assets/frame-01.png" alt="Hrishika gazes up at a luminous full moon beneath a starry night sky." width="1376" height="768" fetchpriority="high" decoding="async" />
+        <figcaption>A moonlit opening to Chapter 25.</figcaption>
+      </figure>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2 (v2.0 EXCLUSIVE): WHY SHE CALLS HERSELF HRISHIRICH & DEFINITION OF HRISHIKA
+         ===================================================================== -->
+    <section id="hrishirichPhilosophySection" class="v2-only-block py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-champagne/85 font-medium">
+          The Philosophy Behind the Name
+        </span>
+        <h2
+          class="font-playfair font-bold text-white lunar-glow mt-2"
+          style="font-size: clamp(2.15rem, 4.8vw, 3.5rem);"
+        >
+          Why She Calls Herself HRISHIRICH
+        </h2>
+        <p class="font-cormorant italic text-xl sm:text-2xl text-slate-200/90 mt-2">
+          “Not a flex of numbers—a state of mind built on depth, substance, and unapologetic truth.”
+        </p>
+      </div>
+
+      <!-- Why Hrishirich? Feature Card with 4 Pillars -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-amber-200/25 mb-8">
+        <div class="max-w-3xl mx-auto text-center mb-8">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-300/15 border border-amber-300/35 text-[11px] uppercase tracking-[0.22em] text-champagne font-semibold">
+            The Hrishirich Standard
+          </span>
+          <p class="font-cormorant text-2xl sm:text-[27px] text-white leading-relaxed mt-4">
+            “Some names are given; others are claimed. She calls herself <span class="text-champagne font-semibold">Hrishirich</span> because true wealth isn’t loud—it’s how deeply you think, how fiercely you care, and how boldly you own who you are.”
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-5">
+            <span class="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-semibold">01 • Clarity</span>
+            <h3 class="font-playfair font-bold text-xl text-white mt-1.5">Rich in Mind</h3>
+            <p class="font-cormorant text-lg text-slate-200/90 mt-2 leading-relaxed">
+              Sharp analytical precision, structured problem-solving, and a mind that spots what everyone else misses.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-5">
+            <span class="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-semibold">02 • Craft</span>
+            <h3 class="font-playfair font-bold text-xl text-white mt-1.5">Rich in Soul</h3>
+            <p class="font-cormorant text-lg text-slate-200/90 mt-2 leading-relaxed">
+              Expressive sketching, fearless dancing, heartfelt shayari, and authoring her own book.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-5">
+            <span class="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-semibold">03 • Devotion</span>
+            <h3 class="font-playfair font-bold text-xl text-white mt-1.5">Rich in Heart</h3>
+            <p class="font-cormorant text-lg text-slate-200/90 mt-2 leading-relaxed">
+              Grounded faith, steadfast loyalty, and showing up with honest warmth when it counts most.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-5">
+            <span class="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-semibold">04 • Presence</span>
+            <h3 class="font-playfair font-bold text-xl text-white mt-1.5">Rich in Spirit</h3>
+            <p class="font-cormorant text-lg text-slate-200/90 mt-2 leading-relaxed">
+              Turning ordinary conversations and everyday moments into unforgettable memories.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Definition of Hrishika Editorial Plaque -->
+      <div class="identity-voice-card group glass-panel rounded-3xl p-7 sm:p-11 border border-white/20 max-w-4xl mx-auto text-center relative overflow-hidden">
+        <div class="absolute -bottom-24 right-1/2 translate-x-1/2 w-80 h-40 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+        <h3 class="font-playfair italic font-bold text-3xl sm:text-5xl text-white lunar-glow mt-3">
+          Hri·shi·ka 
+        </h3>
+        <figure class="chibi-pose-card identity-pose-card" aria-label="Blunt and sharp analytical chibi pose">
+          <img src="assets/chibi-pose-07-sharp.png" alt="Chibi Hrishika looks sharp and thoughtful, with analytical sparkles around her." width="295" height="325" loading="lazy" decoding="async" />
+        </figure>
+
+        <div class="flex items-center justify-center gap-3 my-5">
+          <span class="w-12 h-px bg-white/25"></span>
+          <span class="text-xs text-amber-300">✦</span>
+          <span class="w-12 h-px bg-white/25"></span>
+        </div>
+
+        <p class="font-cormorant text-2xl sm:text-[28px] text-slate-100 leading-relaxed max-w-2xl mx-auto">
+          “One who brings <span class="text-champagne italic">joy</span>, quiet strength, and clarity under pressure; a rare combination of effortless grace, unshakable discipline, and brutal honesty that elevates every room she walks into.”
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: FULL 8-LETTER H-R-I-S-H-I-K-A INTERACTIVE 3D FLIP DECK
+         ===================================================================== -->
+    <section id="hrishikaDeckSection" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-champagne/85 font-medium">
+          Eight Letters • One Unmatched Standard
+        </span>
+        <h2
+          class="font-playfair font-bold text-white lunar-glow mt-2"
+          style="font-size: clamp(2.2rem, 5vw, 3.6rem);"
+        >
+          H • R • I • S • H • I • K • A
+        </h2>
+        <p class="font-cormorant italic text-xl sm:text-2xl text-slate-200/90 mt-2">
+          “Every letter spells out why Chapter 25 belongs entirely to her.”
+        </p>
+        <p class="text-xs text-slate-400 mt-3 uppercase tracking-[0.18em]">
+          Hover or tap any card to flip
+        </p>
+      </div>
+
+      <!-- 8-Card Responsive Grid (Rendered dynamically for v2.0 vs v1.0) -->
+      <div id="acrosticCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated via JS -->
+      </div>
+
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: COMPREHENSIVE BENTO GRID (GENRE-NEUTRAL MUSIC, MILESTONES,
+         ART-TO-DANCE PROGRESSION & COMFORT RITUALS WITH FILTER COFFEE)
+         ===================================================================== -->
+    <section id="milestonesBentoSection" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-champagne/85 font-medium">
+          Craft, Ambition &amp; Quiet Rituals
+        </span>
+        <h2
+          class="font-playfair font-bold text-white lunar-glow mt-2"
+          style="font-size: clamp(2.1rem, 4.8vw, 3.4rem);"
+        >
+          The Chapters That Define Her
+        </h2>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Bento Card 1: Music & Quiet Reset (Strictly Genre-Neutral) -->
+        <article class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">01 • Soundscape</span>
+              <div class="flex items-end gap-1 h-5">
+                <span class="eq-bar w-1 h-3 rounded-full bg-amber-300"></span>
+                <span class="eq-bar w-1 h-5 rounded-full bg-white"></span>
+                <span class="eq-bar w-1 h-4 rounded-full bg-amber-300"></span>
+                <span class="eq-bar w-1 h-5 rounded-full bg-white"></span>
+                <span class="eq-bar w-1 h-3 rounded-full bg-amber-300"></span>
+              </div>
+            </div>
+            <h3 class="font-playfair font-semibold text-2xl text-white mb-3">
+              Music &amp; Quiet Reset
+            </h3>
+            <p class="font-cormorant text-xl sm:text-[22px] text-slate-200/95 leading-relaxed">
+              Plugging in headphones, turning the volume up, and getting lost in a great melody—her instant reset button whenever the world gets too loud.
+            </p>
+          </div>
+          <figure class="chibi-pose-card melody-pose" aria-label="Lost in the melody">
+            <img src="assets/chibi-pose-05-melody.png" alt="Chibi Hrishika listens to music with her eyes closed, surrounded by notes and sound waves." width="390" height="360" loading="lazy" decoding="async" />
+            <figcaption>Music &amp; Soul Mode</figcaption>
+          </figure>
+          <button
+            id="cardMusicPlayBtn"
+            type="button"
+            class="mt-6 min-h-[44px] px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white hover:text-[#05070d] border border-white/20 text-xs font-medium text-white transition-all cursor-pointer"
+          >
+            Toggle Ambient Melody ♫
+          </button>
+        </article>
+
+        <!-- Bento Card 2: Product Analyst & Earned Wins -->
+        <article class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">02 • Career &amp; Grit</span>
+              <span class="text-sm text-amber-300">◈</span>
+            </div>
+            <h3 class="font-playfair font-semibold text-2xl text-white mb-3">
+              Precision &amp; Earned Wins
+            </h3>
+            <p class="font-cormorant text-xl sm:text-[22px] text-slate-200/95 leading-relaxed">
+              Not luck, not coincidence—every milestone she unlocked this year was the result of a mind that turns complex problems into effortless wins.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-[11px] uppercase tracking-[0.2em] text-slate-400">
+            Clarity • Strategy • Results
+          </div>
+        </article>
+
+        <!-- Bento Card 3: Author, Shayari & Books -->
+        <article class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">03 • Ink &amp; Pages</span>
+              <span class="text-sm text-amber-300">✒</span>
+            </div>
+            <h3 class="font-playfair font-semibold text-2xl text-white mb-3">
+              Author, Shayari &amp; Books
+            </h3>
+            <p class="font-cormorant text-xl sm:text-[22px] text-slate-200/95 leading-relaxed">
+              Writing shayari that hits straight to the soul—and turning her own stories into an upcoming book that scripts Chapter 25 in her own words.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-[11px] uppercase tracking-[0.2em] text-slate-400">
+            Poet • Storyteller • Author
+          </div>
+        </article>
+
+        <!-- Bento Card 4: Art-to-Dance Creative Progression (Interactive Toggle) -->
+        <article class="v2-only-block glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">04 • Creative Spectrum</span>
+              <div class="inline-flex rounded-full bg-white/5 border border-white/15 p-0.5">
+                <button
+                  type="button"
+                  data-creative-tab="sketching"
+                  class="creative-tab-btn px-2.5 py-1 rounded-full text-[10px] font-semibold bg-white text-[#05070d] cursor-pointer"
+                >
+                  Sketching
+                </button>
+                <button
+                  type="button"
+                  data-creative-tab="dancing"
+                  class="creative-tab-btn px-2.5 py-1 rounded-full text-[10px] font-medium text-slate-300 hover:text-white cursor-pointer"
+                >
+                  Dancing
+                </button>
+              </div>
+            </div>
+            <h3 id="creativeProgTitle" class="font-playfair font-semibold text-2xl text-white mb-3">
+              Modern Sketching
+            </h3>
+            <p id="creativeProgBody" class="font-cormorant text-xl sm:text-[22px] text-slate-200/95 leading-relaxed">
+              Clean, expressive sketchbook lines that capture quiet emotion and detail—where stillness turns into visual art.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-slate-400">
+            <span>Stillness → Rhythm</span>
+            <span class="text-champagne">Tap tab to switch</span>
+          </div>
+        </article>
+
+        <!-- Bento Card 5: Grounded Faith & Daily Grit -->
+        <article class="v2-only-block glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">05 • Anchor &amp; Discipline</span>
+              <span class="text-sm text-amber-300">☾</span>
+            </div>
+            <h3 class="font-playfair font-semibold text-2xl text-white mb-3">
+              Grounded Faith &amp; Daily Grit
+            </h3>
+            <p class="font-cormorant text-xl sm:text-[22px] text-slate-200/95 leading-relaxed">
+              Anchored by faith in Hanuman ji, consistent fitness discipline, and quiet resilience—staying strong and composed no matter the storm.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-[11px] uppercase tracking-[0.2em] text-slate-400">
+            Faith • Focus • Strength
+          </div>
+        </article>
+
+        <!-- Bento Card 6: Comfort Rituals (Filter Coffee, Chole Bhature & Dahi) -->
+        <article id="comfortRitualsCard" class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">06 • Sacred Staples</span>
+              <span class="text-sm text-amber-300">☕</span>
+            </div>
+            <h3 class="font-playfair font-semibold text-2xl text-white mb-3">
+              Comfort Rituals
+            </h3>
+            <p id="comfortRitualsBody" class="font-cormorant text-xl sm:text-[22px] text-slate-200/95 leading-relaxed">
+              Authentic <span class="text-champagne font-semibold">Filter Coffee</span> to fuel deep focus, <span class="text-champagne font-semibold">Chole Bhature</span> for cheat-day royalty, and <span class="text-champagne font-semibold">Dahi</span>—officially certified as the universal cure for everything.
+            </p>
+          </div>
+          <div id="comfortRitualsFooter" class="mt-6 pt-4 border-t border-white/10 text-[11px] uppercase tracking-[0.2em] text-slate-400">
+            Filter Coffee • Chole Bhature • Dahi
+          </div>
+        </article>
+      </div>
+
+      <div class="story-art-trio mt-10" role="region" tabindex="0" aria-label="Creative and comfort ritual illustrations">
+        <figure class="story-art-frame">
+        <img src="assets/frame-02.png" alt="Hrishika writes and sketches at a candlelit desk." width="1376" height="768" loading="lazy" decoding="async" />
+        <figcaption>Where ideas turn into stories.</figcaption>
+      </figure>
+        <figure class="story-art-frame">
+        <img src="assets/frame-03.png" alt="Hrishika dances beneath the full moon, surrounded by silver stardust." width="1376" height="768" loading="lazy" decoding="async" />
+        <figcaption>When the music takes over.</figcaption>
+      </figure>
+        <figure class="story-art-frame">
+        <img src="assets/frame-04.png" alt="Hrishika smiles over a steaming cup of coffee in a warmly lit café." width="1376" height="768" loading="lazy" decoding="async" />
+        <figcaption>A warm pause, coffee, and a little inspiration.</figcaption>
+      </figure>
+      </div>
+      <p class="story-art-swipe-hint">Swipe to explore these scenes →</p>
+
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: MORNING vs. EVENING DUALITY TOGGLE
+         ===================================================================== -->
+    <section id="dualitySection" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-champagne/85 font-medium">
+          The Hrishirich Roast &amp; Duality
+        </span>
+        <h2
+          id="dualitySectionHeading"
+          class="font-playfair font-bold text-white lunar-glow mt-2"
+          style="font-size: clamp(2.1rem, 4.8vw, 3.4rem);"
+        >
+          Saint Mode ↔ Unfiltered Mode
+        </h2>
+        <p class="font-cormorant italic text-xl sm:text-2xl text-slate-200/90 mt-2">
+          “Composed and disciplined by sunrise—unfiltered, witty, and brutally honest by sundown.”
+        </p>
+
+        <!-- Interactive Saint Mode / Unfiltered Mode toggle -->
+        <div class="inline-flex items-center gap-1.5 p-1.5 rounded-2xl glass-panel mt-6" role="group" aria-label="Choose a side">
+          <button
+            id="btnDualityMorning"
+            type="button"
+            data-duality-mode="morning"
+            aria-pressed="true"
+            class="duality-mode-btn min-h-[44px] px-4 sm:px-5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-white text-[#05070d]"
+          >
+            ✨ Saint Mode
+          </button>
+          <button
+            id="btnDualityEvening"
+            type="button"
+            data-duality-mode="evening"
+            aria-pressed="false"
+            class="duality-mode-btn min-h-[44px] px-4 sm:px-5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer text-slate-300 hover:text-white"
+          >
+            🔥 Unfiltered Mode
+          </button>
+        </div>
+      </div>
+
+      <div id="dualityCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <section class="py-8 sm:py-12 px-4 sm:px-6 max-w-6xl mx-auto" aria-label="Midnight keepsake scenes">
+      <div class="story-art-pair" role="region" tabindex="0" aria-label="Swipe through four midnight keepsake scenes">
+        <figure class="story-art-frame">
+        <img src="assets/frame-06.png" alt="Hrishika closes her eyes in a denim jacket with a soft sherpa collar, surrounded by silver stardust." width="1376" height="768" loading="lazy" decoding="async" />
+        <figcaption>A quiet breath in the midnight breeze.</figcaption>
+      </figure>
+        <figure class="story-art-frame">
+        <img src="assets/frame-07.png" alt="Hrishika holds a warm glowing strand of fairy lights against the night sky." width="1376" height="768" loading="lazy" decoding="async" />
+        <figcaption>A little light to carry into the next chapter.</figcaption>
+      </figure>
+        <figure class="story-art-frame">
+        <img src="assets/frame-08.png" alt="Hrishika sits on the grass in a quiet moonlit park." width="1376" height="768" loading="lazy" decoding="async" />
+        <figcaption>A pause beneath the evening trees.</figcaption>
+      </figure>
+        <figure class="story-art-frame">
+        <img src="assets/frame-09.png" alt="Hrishika stands poised on a lantern-lit park walkway at night." width="1376" height="768" loading="lazy" decoding="async" />
+        <figcaption>The next chapter, taken one confident step at a time.</figcaption>
+      </figure>
+      </div>
+      <p class="story-art-swipe-hint">Swipe to explore these scenes →</p>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: 3-STEP MIDNIGHT CAKE FINALE RITUAL & CLOSING BLESSING
+         ===================================================================== -->
+    <section id="finaleRitualSection" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.26em] text-champagne/90 font-medium">
+          Chapter 25 • The Midnight Ritual
+        </span>
+        <h2
+          class="font-playfair font-bold text-white lunar-glow mt-2"
+          style="font-size: clamp(2.2rem, 5vw, 3.6rem);"
+        >
+          Make a Wish, Hrishirich
+        </h2>
+        <p id="ritualStepSubtitle" class="font-cormorant italic text-xl sm:text-2xl text-slate-200/90 mt-2">
+          Step 1 of 3 — Blow into your microphone (or tap below) to extinguish the candles.
+        </p>
+      </div>
+
+      <!-- HIGH-CONTRAST IVORY-VANILLA & COCOA-TRUFFLE BIRTHDAY CAKE STAGE -->
+      <div class="mt-10 mb-6 flex flex-col items-center">
+        <div id="cakeStageContainer" class="relative w-full max-w-md mx-auto select-none">
+
+          <!-- Step 2 Intuitive Guidance Pill (Replaces tricky range slider completely!) -->
+          <div
+            id="cakeSliceHintPill"
+            class="hidden mb-3 px-4 py-2 rounded-full glass-panel border border-amber-300/45 inline-flex items-center gap-2 text-xs text-champagne font-medium"
+          >
+            <span class="animate-pulse">🔪</span>
+            <span>Swipe across the cake, scroll gently, or tap below to slice</span>
+          </div>
+
+          <!-- Tiered Birthday Cake SVG -->
+          <svg
+            id="birthdayCakeSvg"
+            viewBox="0 0 420 350"
+            class="w-full h-auto drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)] overflow-visible"
+          >
+            <defs>
+              <!-- Bright Warm-Yellow & Amber Candle Flame Gradients -->
+              <radialGradient id="flameHaloGrad" cx="50%" cy="60%" r="50%">
+                <stop offset="0%" stop-color="#fde047" stop-opacity="0.82" />
+                <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+              </radialGradient>
+
+              <linearGradient id="flameOuterGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#f59e0b" />
+                <stop offset="55%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#ffffff" />
+              </linearGradient>
+
+              <!-- Cake Tier Gradients -->
+              <linearGradient id="ivoryCreamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#efe3ce" />
+                <stop offset="45%" stop-color="#fffaf0" />
+                <stop offset="100%" stop-color="#e5d4b7" />
+              </linearGradient>
+
+              <linearGradient id="cocoaTruffleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3b2318" />
+                <stop offset="45%" stop-color="#563424" />
+                <stop offset="100%" stop-color="#2e1a12" />
+              </linearGradient>
+
+              <linearGradient id="champagneGlazeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="60%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+
+              <linearGradient id="silverPlateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="50%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#64748b" />
+              </linearGradient>
+            </defs>
+
+            <!-- Glowing Silver Cake Stand -->
+            <ellipse cx="210" cy="316" rx="168" ry="16" fill="url(#silverPlateGrad)" opacity="0.95" />
+            <ellipse cx="210" cy="312" rx="156" ry="11" fill="#0f172a" opacity="0.45" />
+            <rect x="192" y="324" width="36" height="16" rx="4" fill="#cbd5e1" />
+            <ellipse cx="210" cy="340" rx="68" ry="7" fill="url(#silverPlateGrad)" />
+
+            <!-- Bottom Tier: Rich Velvety Cocoa-Truffle Tier -->
+            <g id="bottomTierGroup">
+              <rect x="78" y="218" width="264" height="92" rx="18" fill="url(#cocoaTruffleGrad)" stroke="#f5e6c8" stroke-width="1.5" />
+              <rect x="79" y="261" width="262" height="10" fill="#fffaf0" opacity="0.92" />
+              <path
+                d="M78 228 Q78 218 96 218 L324 218 Q342 218 342 228 L342 238 Q334 252 326 238 Q318 226 310 244 Q302 260 294 240 Q286 226 278 248 Q270 264 262 242 Q254 226 246 245 Q238 258 230 238 L190 238 Q182 256 174 240 Q166 226 158 248 Q150 264 142 242 Q134 226 126 244 Q118 258 110 238 Q102 226 94 242 Q86 254 78 238 Z"
+                fill="url(#champagneGlazeGrad)"
+              />
+              <g fill="#fffaf0">
+                <circle cx="92" cy="307" r="4.5" /><circle cx="108" cy="307" r="4.5" /><circle cx="124" cy="307" r="4.5" />
+                <circle cx="140" cy="307" r="4.5" /><circle cx="156" cy="307" r="4.5" /><circle cx="172" cy="307" r="4.5" />
+                <circle cx="188" cy="307" r="4.5" /><circle cx="204" cy="307" r="4.5" /><circle cx="220" cy="307" r="4.5" />
+                <circle cx="236" cy="307" r="4.5" /><circle cx="252" cy="307" r="4.5" /><circle cx="268" cy="307" r="4.5" />
+                <circle cx="284" cy="307" r="4.5" /><circle cx="300" cy="307" r="4.5" /><circle cx="316" cy="307" r="4.5" />
+                <circle cx="328" cy="307" r="4.5" />
+              </g>
+              <text x="210" y="294" text-anchor="middle" fill="#fffaf0" font-family="'Great Vibes', cursive" font-size="26">
+                Hrishirich
+              </text>
+            </g>
+
+            <!-- Top Tier: Warm Ivory-Vanilla Cream Tier -->
+            <g id="topTierGroup">
+              <rect x="116" y="132" width="188" height="86" rx="16" fill="url(#ivoryCreamGrad)" stroke="#fbbf24" stroke-width="1.5" />
+              <rect x="117" y="172" width="186" height="8" fill="#4a2c1d" opacity="0.88" />
+              <path
+                d="M116 142 Q116 132 132 132 L288 132 Q304 132 304 142 L304 150 Q296 164 288 150 Q280 138 272 156 Q264 170 256 150 Q248 138 240 158 Q232 172 224 152 Q216 140 208 156 Q200 170 192 150 Q184 138 176 158 Q168 172 160 152 Q152 140 144 156 Q136 168 128 150 Q122 140 116 150 Z"
+                fill="url(#champagneGlazeGrad)"
+              />
+              <g fill="#fbbf24">
+                <circle cx="128" cy="215" r="4" /><circle cx="144" cy="215" r="4" /><circle cx="160" cy="215" r="4" />
+                <circle cx="176" cy="215" r="4" /><circle cx="192" cy="215" r="4" /><circle cx="208" cy="215" r="4" />
+                <circle cx="224" cy="215" r="4" /><circle cx="240" cy="215" r="4" /><circle cx="256" cy="215" r="4" />
+                <circle cx="272" cy="215" r="4" /><circle cx="288" cy="215" r="4" />
+              </g>
+            </g>
+
+            <!-- Glowing Golden Slice Trail Line (Visible as Knife Cuts Across Cake) -->
+            <line
+              id="sliceCutLine"
+              x1="262"
+              y1="132"
+              x2="262"
+              y2="132"
+              stroke="#fde047"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              opacity="0"
+            />
+
+            <!-- Cut Slice Group (Separates Smoothly When Cake is Sliced in Step 2) -->
+            <g id="cakeSliceGroup" opacity="0">
+              <polygon points="262,132 304,132 304,218 262,218" fill="#fffaf0" stroke="#fbbf24" stroke-width="1.5" />
+              <rect x="263" y="156" width="40" height="8" fill="#563424" />
+              <rect x="263" y="184" width="40" height="8" fill="#563424" />
+              <polygon points="274,218 342,218 342,310 274,310" fill="#4a2c1d" stroke="#f5e6c8" stroke-width="1.5" />
+              <rect x="275" y="250" width="66" height="10" fill="#fffaf0" />
+              <rect x="275" y="280" width="66" height="10" fill="#fffaf0" />
+            </g>
+
+            <!-- Glowing '25' Gold Topper -->
+            <g transform="translate(210, 74)">
+              <line x1="0" y1="22" x2="0" y2="58" stroke="#fde68a" stroke-width="2.5" />
+              <circle cx="0" cy="4" r="24" fill="rgba(251,191,36,0.18)" stroke="#fde68a" stroke-width="1.5" />
+              <text x="0" y="11" text-anchor="middle" fill="#ffffff" font-family="'Playfair Display', serif" font-weight="700" font-size="22">
+                25
+              </text>
+            </g>
+
+            <!-- 4 Ivory & Gold Candles with Bright Warm-Yellow/Amber Flames & White Core -->
+            <g id="candlesGroup">
+              <!-- Candle 1 -->
+              <g transform="translate(142, 92)">
+                <circle class="smoke-puff" cx="0" cy="-8" r="5" fill="#e2e8f0" />
+                <g class="flame-group">
+                  <circle cx="0" cy="-14" r="19" fill="url(#flameHaloGrad)" />
+                  <path d="M0 -28 C7 -18, 7 -8, 0 -4 C-7 -8, -7 -18, 0 -28 Z" fill="url(#flameOuterGrad)" />
+                  <ellipse cx="0" cy="-13" rx="2.9" ry="6.8" fill="#ffffff" />
+                </g>
+                <rect x="-4.5" y="0" width="9" height="40" rx="3" fill="#fffaf0" stroke="#fbbf24" stroke-width="1" />
+                <line x1="-4" y1="12" x2="4" y2="16" stroke="#fbbf24" stroke-width="2" />
+                <line x1="-4" y1="26" x2="4" y2="30" stroke="#fbbf24" stroke-width="2" />
+              </g>
+
+              <!-- Candle 2 -->
+              <g transform="translate(174, 86)">
+                <circle class="smoke-puff" cx="0" cy="-8" r="5" fill="#e2e8f0" />
+                <g class="flame-group">
+                  <circle cx="0" cy="-14" r="20" fill="url(#flameHaloGrad)" />
+                  <path d="M0 -29 C7.5 -18, 7.5 -8, 0 -4 C-7.5 -8, -7.5 -18, 0 -29 Z" fill="url(#flameOuterGrad)" />
+                  <ellipse cx="0" cy="-13" rx="3.1" ry="7.2" fill="#ffffff" />
+                </g>
+                <rect x="-4.5" y="0" width="9" height="46" rx="3" fill="#fffaf0" stroke="#fbbf24" stroke-width="1" />
+                <line x1="-4" y1="14" x2="4" y2="18" stroke="#fbbf24" stroke-width="2" />
+                <line x1="-4" y1="30" x2="4" y2="34" stroke="#fbbf24" stroke-width="2" />
+              </g>
+
+              <!-- Candle 3 -->
+              <g transform="translate(246, 86)">
+                <circle class="smoke-puff" cx="0" cy="-8" r="5" fill="#e2e8f0" />
+                <g class="flame-group">
+                  <circle cx="0" cy="-14" r="20" fill="url(#flameHaloGrad)" />
+                  <path d="M0 -29 C7.5 -18, 7.5 -8, 0 -4 C-7.5 -8, -7.5 -18, 0 -29 Z" fill="url(#flameOuterGrad)" />
+                  <ellipse cx="0" cy="-13" rx="3.1" ry="7.2" fill="#ffffff" />
+                </g>
+                <rect x="-4.5" y="0" width="9" height="46" rx="3" fill="#fffaf0" stroke="#fbbf24" stroke-width="1" />
+                <line x1="-4" y1="14" x2="4" y2="18" stroke="#fbbf24" stroke-width="2" />
+                <line x1="-4" y1="30" x2="4" y2="34" stroke="#fbbf24" stroke-width="2" />
+              </g>
+
+              <!-- Candle 4 -->
+              <g transform="translate(278, 92)">
+                <circle class="smoke-puff" cx="0" cy="-8" r="5" fill="#e2e8f0" />
+                <g class="flame-group">
+                  <circle cx="0" cy="-14" r="19" fill="url(#flameHaloGrad)" />
+                  <path d="M0 -28 C7 -18, 7 -8, 0 -4 C-7 -8, -7 -18, 0 -28 Z" fill="url(#flameOuterGrad)" />
+                  <ellipse cx="0" cy="-13" rx="2.9" ry="6.8" fill="#ffffff" />
+                </g>
+                <rect x="-4.5" y="0" width="9" height="40" rx="3" fill="#fffaf0" stroke="#fbbf24" stroke-width="1" />
+                <line x1="-4" y1="12" x2="4" y2="16" stroke="#fbbf24" stroke-width="2" />
+                <line x1="-4" y1="26" x2="4" y2="30" stroke="#fbbf24" stroke-width="2" />
+              </g>
+            </g>
+
+            <!-- Glowing Silver & Gold Cake Knife Graphic (Follows Finger Swipe / Scroll in Step 2) -->
+            <g id="svgCakeKnife" class="knife-idle-hint" opacity="0" transform="translate(105, 130)">
+              <polygon points="48,10 155,10 175,18 48,18" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" />
+              <rect x="0" y="7" width="48" height="12" rx="5" fill="#fbbf24" stroke="#ffffff" stroke-width="1" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Synchronized 4-Line Happy Birthday Lyric Banner -->
+        <div
+          id="birthdaySongBanner"
+          class="hidden mt-4 px-6 py-3.5 rounded-2xl glass-panel border border-amber-300/45 max-w-lg mx-auto"
+        >
+          <span class="block text-[10px] uppercase tracking-[0.22em] text-amber-300 mb-1">
+            Midnight Celebration Melody
+          </span>
+          <p id="birthdayLyricText" class="font-vibes text-3xl sm:text-4xl text-champagne gold-glow">
+            ♪ Happy Birthday to you, ♪
+          </p>
+        </div>
+
+        <!-- First Slice Served Badge (Step 2 Completed) -->
+        <div
+          id="firstSliceBanner"
+          class="hidden mt-4 px-6 py-3 rounded-2xl glass-panel border border-amber-300/45 max-w-md mx-auto"
+        >
+          <span class="text-[10px] uppercase tracking-[0.24em] text-amber-300 block">First Slice Served</span>
+          <p class="font-playfair font-semibold text-base sm:text-lg text-white mt-0.5">
+            Chapter 25 Cake Served to Hrishirich 🍰
+          </p>
+        </div>
+
+        <!-- STEP 1 CONTROLS: BLOW OUT CANDLES -->
+        <div id="step1Controls" class="mt-6 flex flex-col items-center gap-3 w-full max-w-md">
+          <div id="breathMeterBox" class="w-full glass-panel rounded-2xl px-4 py-3 flex flex-col items-center gap-1.5">
+            <div class="w-full flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-slate-300">
+              <span id="breathStatusLabel">Blow into your mic</span>
+              <span id="breathPctLabel" class="text-champagne font-semibold">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div
+                id="breathProgressBar"
+                class="h-full w-0 rounded-full bg-gradient-to-r from-amber-300 via-yellow-200 to-white transition-all duration-75"
+              ></div>
+            </div>
+          </div>
+
+          <button
+            id="tapBlowCandlesBtn"
+            type="button"
+            class="min-h-[48px] px-7 py-3 rounded-full bg-gradient-to-r from-[#f5e6c8] via-white to-[#f5e6c8] text-[#05070d] hover:brightness-105 active:scale-[0.98] font-semibold text-xs sm:text-sm shadow-[0_0_28px_rgba(245,230,200,0.32)] transition-all cursor-pointer"
+          >
+            Tap to Blow Candles ✨
+          </button>
+        </div>
+
+        <!-- STEP 2 CONTROLS: EFFORTLESS ONE-TAP SLICE BUTTON (NO SLIDER!) -->
+        <div id="step2Controls" class="hidden mt-6 flex flex-col items-center gap-2.5">
+          <button
+            id="makeFirstCutBtn"
+            type="button"
+            class="min-h-[50px] px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-[#f5e6c8] to-amber-300 text-[#05070d] hover:brightness-105 active:scale-[0.98] font-semibold text-xs sm:text-sm shadow-[0_0_30px_rgba(251,191,36,0.42)] transition-all cursor-pointer"
+          >
+            Slice the Cake 🔪🍰
+          </button>
+        </div>
+
+        <!-- STEP 3 CONTROLS: ANTI-SPAM MULTI-POSITION WISH LANTERNS -->
+        <div id="step3Controls" class="hidden mt-8 w-full max-w-lg glass-panel rounded-3xl p-6 text-center border border-amber-300/30">
+          <span class="text-[10px] uppercase tracking-[0.24em] text-amber-300 font-semibold">
+            Step 3 of 3 • Lunar Wish Lanterns
+          </span>
+          <h3 class="font-playfair font-bold text-xl sm:text-2xl text-white mt-1">
+            Send Your Chapter 25 Wishes to the Full Moon
+          </h3>
+          <figure class="chibi-pose-card wish-pose" aria-label="Final wish lantern moment">
+            <img src="assets/chibi-pose-08-lantern.png" alt="Chibi Hrishika releases a glowing wish lantern beside a candle." width="290" height="340" loading="lazy" decoding="async" />
+            <figcaption>A glowing wish for the year ahead.</figcaption>
+          </figure>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+            <button type="button" data-wish-chip="Publish My Book" class="wish-chip-btn min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white hover:text-[#05070d] border border-white/20 text-xs text-white transition-all cursor-pointer">
+              Publish My Book
+            </button>
+            <button type="button" data-wish-chip="Peace & Big Wins" class="wish-chip-btn min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white hover:text-[#05070d] border border-white/20 text-xs text-white transition-all cursor-pointer">
+              Peace &amp; Big Wins
+            </button>
+            <button type="button" data-wish-chip="Unstoppable Chapter 25" class="wish-chip-btn min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white hover:text-[#05070d] border border-white/20 text-xs text-white transition-all cursor-pointer">
+              Unstoppable Chapter 25
+            </button>
+          </div>
+
+          <input
+            id="lanternWishInput"
+            type="text"
+            maxlength="80"
+            placeholder="Write your wish for the Full Moon..."
+            class="mt-4 w-full min-h-[46px] rounded-2xl bg-[#05070d]/80 border border-white/20 focus:border-amber-300 focus:outline-none px-4 py-2.5 text-sm text-white placeholder-slate-400 text-center"
+          />
+
+          <button
+            id="releaseLanternBtn"
+            type="button"
+            class="mt-4 min-h-[48px] w-full sm:w-auto px-7 py-3 rounded-full bg-gradient-to-r from-amber-300 via-[#f5e6c8] to-amber-300 text-[#05070d] hover:brightness-105 active:scale-[0.98] font-semibold text-xs sm:text-sm shadow-[0_0_32px_rgba(251,191,36,0.4)] transition-all cursor-pointer"
+          >
+            Release Lantern to the Full Moon 🏮
+          </button>
+        </div>
+      </div>
+
+      <section id="chibiCelebrationPanel" class="py-5 sm:py-8 px-4 hidden" aria-label="Birthday cake celebration illustration" aria-hidden="true">
+        <figure class="story-art-frame">
+        <img src="assets/chibi-celebration.png" alt="Hrishika cheers beside a glowing birthday cake marked 25 as confetti and stars fill the night." width="1376" height="768" loading="lazy" decoding="async" />
+        <figcaption>A birthday wish, a glowing candle, and a celebration beneath the moon.</figcaption>
+      </figure>
+      </section>
+
+
+      <!-- CLOSING BLESSING CARD & EXACT SIGN-OFF QUOTE -->
+      <div class="glass-panel rounded-3xl p-7 sm:p-11 mt-16 sm:mt-24 max-w-3xl mx-auto border border-white/20">
+        <span class="text-[10px] uppercase tracking-[0.26em] text-champagne/80 font-medium">
+          Chapter 25 • Midnight Blessing
+        </span>
+
+        <blockquote
+          class="font-cormorant text-white lunar-glow mt-4 leading-[1.6]"
+          style="font-size: clamp(1.5rem, 3.2vw, 2.15rem);"
+        >
+          “May the warmth, honesty, and care you bring into the world return to you tenfold—and may Chapter 25 bring you peace, big wins, and every dream you’ve worked so hard for.”
+        </blockquote>
+
+        <!-- Delicate Silver Lunar Divider -->
+        <div class="flex items-center justify-center gap-3 my-7">
+          <span class="w-16 sm:w-24 h-px bg-gradient-to-r from-transparent to-slate-300/45"></span>
+          <span class="text-xs text-champagne">☾</span>
+          <span class="w-16 sm:w-24 h-px bg-gradient-to-l from-transparent to-slate-300/45"></span>
+        </div>
+
+        <!-- Exact Final Sign-Off Quote -->
+        <p
+          class="font-cormorant italic text-champagne gold-glow max-w-2xl mx-auto leading-[1.55]"
+          style="font-size: clamp(1.45rem, 3vw, 2.05rem);"
+        > 
+          “So much left to say, so much to learn, and so much left to do together. May God give us plenty more chapters to make it happen.”
+        </p>
+
+        <p class="font-vibes text-3xl text-white mt-6">
+          Happy Birthday, Hrishika ☾
+        </p>
+      </div>
+    </section>
+
+    <!-- Minimalist Edition Footer -->
+    <footer class="py-8 px-4 border-t border-white/10 text-center">
+      <p class="text-[11px] uppercase tracking-[0.26em] text-slate-400">
+        HRISHIKA • DECEMBER 13 • CHAPTER 25
+      </p>
+    </footer>
+  </main>
+
+  <!-- =======================================================================
+       7. CHANGELOG MODAL (v1.0 -> v2.0 CURRENT)
+       ======================================================================= -->
+  <div
+    id="changelogModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="changelogModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#05070d]/90 backdrop-blur-xl p-4 overflow-y-auto"
+  >
+    <div class="w-full max-w-2xl glass-panel rounded-3xl p-6 sm:p-8 my-auto space-y-5 border border-white/20">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.24em] text-amber-300 font-semibold">Release Notes</span>
+          <h3 id="changelogModalTitle" class="font-playfair font-bold text-2xl text-white mt-0.5">
+            Version History: v1.0 → v2.0 Current
+          </h3>
+        </div>
+        <button
+          id="closeChangelogBtn"
+          type="button"
+          class="min-w-[44px] min-h-[44px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-3 text-left max-h-[62vh] overflow-y-auto pr-1">
+        <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-4">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">01 • Effortless Multi-Modal Cake Slicing</span>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed">
+            Replaced the narrow range slider with direct finger swipe / mouse drag across the cake (with locked touch-action so it never fights page scroll), scroll-assisted slicing, and a one-tap <strong>Slice the Cake</strong> button.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-4">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">02 • Anti-Spam Multi-Position Sky Lanterns</span>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed">
+            Added a 550ms anti-spam cooldown, a 9-lantern sky cap, and shuffled launch lanes along the left and right lunar corridors (<code>8%</code>–<code>26%</code> and <code>74%</code>–<code>92%</code>) with curved S-drift flight paths so lanterns never stack over the central headline.
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-4">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">03 • Why Hrishirich &amp; Definition of Hrishika</span>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed">
+            Includes the 4-pillar <strong>Why She Calls Herself HRISHIRICH</strong> card, <strong>The Definition of Hrishika</strong> editorial plaque, full 8-letter <strong>H-R-I-S-H-I-K-A</strong> flip deck, genre-neutral <strong>Ambient Melody</strong>, and <strong>Filter Coffee / Chole Bhature / Dahi</strong> rituals.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Status Toast -->
+  <div
+    id="statusToast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full glass-pill text-xs sm:text-sm text-white shadow-2xl opacity-0 pointer-events-none translate-y-2 transition-all duration-300 text-center max-w-[92vw]"
+  >
+    Ready
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const appState = {
+        version: 'v2', // 'v2' (Current) | 'v1' (Previous)
+        micStream: null,
+        micReady: false,
+        audioCtx: null,
+        ambientPlaying: false,
+        ambientTimer: null,
+        dualityMode: 'morning', // 'morning' | 'evening'
+        creativeTab: 'sketching', // 'sketching' | 'dancing'
+        candlesBlown: false,
+        cakeCut: false,
+        cutProgress: 0, // 0..100 for multi-modal cake cutting
+        lastScrollY: window.scrollY,
+        // Anti-Spam Sky Lantern Permutation Pool
+        lastLanternTime: 0,
+        activeLanternCount: 0,
+        lanternLaneBag: []
+      };
+
+      /* =====================================================================
+       * 2. TOAST NOTIFICATION HELPER
+       * ===================================================================== */
+      let toastTimeout = null;
+      function showToast(message) {
+        const el = document.getElementById('statusToast');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 3200);
+      }
+
+      /* =====================================================================
+       * 3. WEB AUDIO API: GENRE-NEUTRAL AMBIENT MELODY + REPEATED BIRTHDAY SONG
+       * ===================================================================== */
+      function ensureAudioContext() {
+        if (!appState.audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) {
+            try { appState.audioCtx = new Ctx(); } catch (_) { return null; }
+          }
+        }
+        if (appState.audioCtx && appState.audioCtx.state === 'suspended') {
+          // Call resume directly from the user's click gesture to satisfy autoplay policies.
+          appState.audioCtx.resume().catch(() => {});
+        }
+        return appState.audioCtx;
+      }
+
+      function playWarmCelestaNote(freq, duration = 2.2, volume = 0.055, startTimeOffset = 0) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime + startTimeOffset;
+        const oscMain = ctx.createOscillator();
+        const oscOver = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        oscMain.type = 'sine';
+        oscMain.frequency.setValueAtTime(freq, now);
+
+        oscOver.type = 'triangle';
+        oscOver.frequency.setValueAtTime(freq * 2, now);
+
+        const overGain = ctx.createGain();
+        overGain.gain.setValueAtTime(0.14, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1200, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        oscMain.connect(filter);
+        oscOver.connect(overGain);
+        overGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        oscMain.start(now);
+        oscOver.start(now);
+        oscMain.stop(now + duration + 0.05);
+        oscOver.stop(now + duration + 0.05);
+      }
+
+      function updateMusicPillUI() {
+        const dot = document.getElementById('topMusicDot');
+        const text = document.getElementById('topMusicText');
+        if (!dot || !text) return;
+
+        if (appState.ambientPlaying) {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_10px_#fbbf24] animate-pulse';
+          text.textContent = 'Ambient Melody: On';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+          text.textContent = 'Ambient Melody: Off';
+        }
+      }
+
+      function startAmbientMelody() {
+        const ctx = ensureAudioContext();
+        if (!ctx) {
+          appState.ambientPlaying = false;
+          updateMusicPillUI();
+          return false;
+        }
+        if (appState.ambientPlaying) return true;
+
+        // Genre-neutral warm nocturnal celesta arpeggio
+        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25];
+        let idx = 0;
+
+        appState.ambientPlaying = true;
+        updateMusicPillUI();
+
+        const triggerNext = () => {
+          if (!appState.ambientPlaying) return;
+          const freq = notes[idx % notes.length];
+          playWarmCelestaNote(freq, 2.5, 0.11, 0);
+          if (idx % 4 === 0) {
+            playWarmCelestaNote(freq * 0.5, 3.0, 0.055, 0.1);
+          }
+          idx++;
+        };
+
+        triggerNext();
+        appState.ambientTimer = setInterval(triggerNext, 1650);
+        return true;
+      }
+
+      function stopAmbientMelody() {
+        appState.ambientPlaying = false;
+        clearInterval(appState.ambientTimer);
+        updateMusicPillUI();
+      }
+
+      function toggleAmbientMelody() {
+        if (appState.ambientPlaying) {
+          stopAmbientMelody();
+          showToast('Ambient Melody paused.');
+        } else {
+          startAmbientMelody();
+          showToast('Playing Ambient Melody ♫');
+        }
+      }
+
+      /* Full 4-Line Happy Birthday Melody with Repeated "Happy Birthday, dear Hrishika" */
+      function playHappyBirthdayHrishikaSong() {
+        stopAmbientMelody();
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const banner = document.getElementById('birthdaySongBanner');
+        const lyricEl = document.getElementById('birthdayLyricText');
+        if (banner) banner.classList.remove('hidden');
+
+        const songSequence = [
+          // Line 1
+          { f: 261.63, t: 0.00, d: 0.42, lyric: '♪ Happy Birthday to you, ♪' },
+          { f: 261.63, t: 0.36, d: 0.42 },
+          { f: 293.66, t: 0.74, d: 0.72 },
+          { f: 261.63, t: 1.44, d: 0.72 },
+          { f: 349.23, t: 2.14, d: 0.72 },
+          { f: 329.63, t: 2.84, d: 1.25 },
+
+          // Line 2
+          { f: 261.63, t: 4.15, d: 0.42, lyric: '♪ Happy Birthday to you, ♪' },
+          { f: 261.63, t: 4.51, d: 0.42 },
+          { f: 293.66, t: 4.89, d: 0.72 },
+          { f: 261.63, t: 5.59, d: 0.72 },
+          { f: 392.00, t: 6.29, d: 0.72 },
+          { f: 349.23, t: 6.99, d: 1.25 },
+
+          // Line 3: Happy Birthday, dear Hrishika,
+          { f: 261.63, t: 8.30, d: 0.42, lyric: '♪ Happy Birthday, dear Hrishika, ♪' },
+          { f: 261.63, t: 8.66, d: 0.42 },
+          { f: 523.25, t: 9.04, d: 0.75 },
+          { f: 440.00, t: 9.76, d: 0.72 },
+          { f: 349.23, t: 10.46, d: 0.65 },
+          { f: 329.63, t: 11.10, d: 0.65 },
+          { f: 293.66, t: 11.74, d: 1.35 },
+
+          // Line 4: Happy Birthday, dear Hrishika!
+          { f: 466.16, t: 13.15, d: 0.42, lyric: '♪ Happy Birthday, dear Hrishika! ♪' },
+          { f: 466.16, t: 13.51, d: 0.42 },
+          { f: 440.00, t: 13.89, d: 0.72 },
+          { f: 349.23, t: 14.59, d: 0.72 },
+          { f: 392.00, t: 15.29, d: 0.72 },
+          { f: 349.23, t: 15.99, d: 1.75 }
+        ];
+
+        songSequence.forEach((note) => {
+          playWarmCelestaNote(note.f, note.d + 0.45, 0.085, note.t);
+          if (note.lyric && lyricEl) {
+            setTimeout(() => {
+              lyricEl.textContent = note.lyric;
+            }, note.t * 1000);
+          }
+        });
+      }
+
+      /* =====================================================================
+       * 4. UPFRONT MICROPHONE PERMISSION & BREATH DETECTOR
+       * ===================================================================== */
+      function updateMicStatusUI() {
+        const dot = document.getElementById('topMicDot');
+        const text = document.getElementById('topMicText');
+        const breathLabel = document.getElementById('breathStatusLabel');
+
+        if (appState.micReady) {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse';
+          if (text) text.textContent = 'Mic Live';
+          if (breathLabel) breathLabel.textContent = 'Blow into your mic';
+        } else {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+          if (text) text.textContent = 'Tap Mode';
+          if (breathLabel) breathLabel.textContent = 'Tap below to blow candles';
+        }
+      }
+
+      async function requestMicPermissionUpfront() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          appState.micReady = false;
+          updateMicStatusUI();
+          return false;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false
+            }
+          });
+          appState.micStream = stream;
+          appState.micReady = true;
+          updateMicStatusUI();
+          startMicBreathDetector();
+          return true;
+        } catch (_) {
+          appState.micReady = false;
+          updateMicStatusUI();
+          return false;
+        }
+      }
+
+      function startMicBreathDetector() {
+        if (!appState.micStream || appState.candlesBlown) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        try {
+          const source = ctx.createMediaStreamSource(appState.micStream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 512;
+          analyser.smoothingTimeConstant = 0.45;
+          source.connect(analyser);
+
+          const timeData = new Uint8Array(analyser.fftSize);
+          const freqData = new Uint8Array(analyser.frequencyBinCount);
+          const progressBar = document.getElementById('breathProgressBar');
+          const pctLabel = document.getElementById('breathPctLabel');
+
+          let sustainedBlowFrames = 0;
+
+          const monitorLoop = () => {
+            if (appState.candlesBlown || !appState.micReady) return;
+
+            analyser.getByteTimeDomainData(timeData);
+            analyser.getByteFrequencyData(freqData);
+
+            let sumSquares = 0;
+            for (let i = 0; i < timeData.length; i++) {
+              const norm = (timeData[i] - 128) / 128;
+              sumSquares += norm * norm;
+            }
+            const rms = Math.sqrt(sumSquares / timeData.length);
+
+            let lowFreqSum = 0;
+            for (let j = 1; j <= 18; j++) {
+              lowFreqSum += freqData[j];
+            }
+            const lowFreqAvg = lowFreqSum / 18;
+
+            const breathPct = Math.min(100, Math.round(Math.max(rms * 420, (lowFreqAvg / 145) * 100)));
+
+            if (progressBar) progressBar.style.width = `${breathPct}%`;
+            if (pctLabel) pctLabel.textContent = `${breathPct}%`;
+
+            if (breathPct >= 42) {
+              sustainedBlowFrames++;
+              if (sustainedBlowFrames >= 4) {
+                extinguishCandlesAndCelebrate();
+                return;
+              }
+            } else {
+              sustainedBlowFrames = Math.max(0, sustainedBlowFrames - 1);
+            }
+
+            requestAnimationFrame(monitorLoop);
+          };
+
+          requestAnimationFrame(monitorLoop);
+        } catch (_) {}
+      }
+
+      /* =====================================================================
+       * 5. 3-STEP BIRTHDAY CAKE RITUAL:
+       *    STEP 1: BLOW CANDLES
+       *    STEP 2: MULTI-MODAL CAKE SLICING (SWIPE/DRAG + SCROLL + ONE-TAP)
+       *    STEP 3: ANTI-SPAM MULTI-POSITION SKY LANTERNS
+       * ===================================================================== */
+      function extinguishCandlesAndCelebrate() {
+        if (appState.candlesBlown) return;
+        appState.candlesBlown = true;
+
+        document.querySelectorAll('.flame-group').forEach((f) => f.classList.add('extinguished'));
+        document.querySelectorAll('.smoke-puff').forEach((s) => s.classList.add('active'));
+
+        if (appState.micStream) {
+          appState.micStream.getTracks().forEach((t) => t.stop());
+          appState.micStream = null;
+        }
+
+        playHappyBirthdayHrishikaSong();
+        launchFireworksSalvo();
+
+        // Transition to Step 2: Enable swipe-across-cake & scroll-assisted slicing
+        const cakeStage = document.getElementById('cakeStageContainer');
+        cakeStage.classList.add('is-cutting-mode');
+
+        document.getElementById('step1Controls').classList.add('hidden');
+        document.getElementById('step2Controls').classList.remove('hidden');
+        document.getElementById('cakeSliceHintPill').classList.remove('hidden');
+        document.getElementById('svgCakeKnife').setAttribute('opacity', '1');
+        document.getElementById('ritualStepSubtitle').textContent =
+          'Step 2 of 3 — Swipe your finger across the cake, scroll gently, or tap below to slice.';
+
+        showToast('Happy Birthday, dear Hrishika! Swipe across the cake or tap to slice 🍰✨');
+      }
+
+      function updateKnifeVisualProgress(progressPct) {
+        if (appState.cakeCut) return;
+        const clamped = Math.max(0, Math.min(100, progressPct));
+        appState.cutProgress = clamped;
+
+        const svgKnife = document.getElementById('svgCakeKnife');
+        const cutLine = document.getElementById('sliceCutLine');
+
+        if (svgKnife) {
+          svgKnife.classList.remove('knife-idle-hint');
+          const kx = 105 + (clamped / 100) * 145;
+          const ky = 130 + (clamped / 100) * 95;
+          svgKnife.setAttribute('transform', `translate(${kx.toFixed(1)}, ${ky.toFixed(1)}) rotate(${(clamped / 100) * 10})`);
+        }
+
+        if (cutLine && clamped > 4) {
+          cutLine.setAttribute('opacity', '0.9');
+          cutLine.setAttribute('x2', (262 + (clamped / 100) * 12).toFixed(1));
+          cutLine.setAttribute('y2', (132 + (clamped / 100) * 178).toFixed(1));
+        }
+
+        if (clamped >= 72) {
+          performCakeCut();
+        }
+      }
+
+      function performCakeCut() {
+        if (appState.cakeCut) return;
+        appState.cakeCut = true;
+        appState.cutProgress = 100;
+
+        const cakeStage = document.getElementById('cakeStageContainer');
+        const cakeSvg = document.getElementById('birthdayCakeSvg');
+        const sliceGroup = document.getElementById('cakeSliceGroup');
+        const hintPill = document.getElementById('cakeSliceHintPill');
+        const svgKnife = document.getElementById('svgCakeKnife');
+        const cutLine = document.getElementById('sliceCutLine');
+
+        cakeStage.classList.remove('is-cutting-mode');
+        if (sliceGroup) sliceGroup.setAttribute('opacity', '1');
+        if (cakeSvg) cakeSvg.classList.add('cake-sliced');
+        if (hintPill) hintPill.classList.add('hidden');
+        if (svgKnife) svgKnife.setAttribute('opacity', '0');
+        if (cutLine) cutLine.setAttribute('opacity', '0');
+
+        document.getElementById('firstSliceBanner').classList.remove('hidden');
+        document.getElementById('step2Controls').classList.add('hidden');
+        document.getElementById('step3Controls').classList.remove('hidden');
+        document.getElementById('ritualStepSubtitle').textContent =
+          'Step 3 of 3 — Release your Chapter 25 wish lanterns into the night sky.';
+
+        const celebrationPanel = document.getElementById('chibiCelebrationPanel');
+        if (celebrationPanel) {
+          celebrationPanel.classList.remove('hidden');
+          celebrationPanel.setAttribute('aria-hidden', 'false');
+          const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (window.gsap && !prefersReducedMotion) {
+            gsap.fromTo(celebrationPanel, { autoAlpha: 0, y: 18, scale: 0.985 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: 'power2.out', clearProps: 'transform' });
+          }
+        }
+
+        const rect = cakeSvg.getBoundingClientRect();
+        spawnSparkleBurst(rect.left + rect.width * 0.65, rect.top + rect.height * 0.55, 100);
+        showToast('First slice cut for Hrishirich • Chapter 25!');
+      }
+
+      function initMultiModalCakeSlicing() {
+        const cakeStage = document.getElementById('cakeStageContainer');
+        if (!cakeStage) return;
+
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+
+        // (a) Direct Finger Swipe or Mouse Drag anywhere on the Cake Stage
+        cakeStage.addEventListener('pointerdown', (e) => {
+          if (!appState.candlesBlown || appState.cakeCut) return;
+          isDragging = true;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          if (cakeStage.setPointerCapture) {
+            try { cakeStage.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+
+        cakeStage.addEventListener('pointermove', (e) => {
+          if (!isDragging || !appState.candlesBlown || appState.cakeCut) return;
+          const dx = Math.abs(e.clientX - dragStartX);
+          const dy = Math.abs(e.clientY - dragStartY);
+          const swipeDistance = Math.hypot(dx, dy);
+          const rect = cakeStage.getBoundingClientRect();
+          const thresholdDist = Math.max(75, rect.width * 0.24);
+          const pct = (swipeDistance / thresholdDist) * 100;
+
+          if (Math.random() < 0.35) {
+            spawnSparkleBurst(e.clientX, e.clientY, 5);
+          }
+          updateKnifeVisualProgress(pct);
+        });
+
+        const endSwipeGesture = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          // Momentum completion: even a quick partial swipe completes the slice cleanly
+          if (appState.candlesBlown && !appState.cakeCut && appState.cutProgress >= 28) {
+            performCakeCut();
+          }
+        };
+
+        cakeStage.addEventListener('pointerup', endSwipeGesture);
+        cakeStage.addEventListener('pointercancel', endSwipeGesture);
+
+        // (b) Scroll-Assisted Slicing while in Step 2
+        window.addEventListener('scroll', () => {
+          const currentY = window.scrollY;
+          const deltaY = currentY - appState.lastScrollY;
+          appState.lastScrollY = currentY;
+
+          if (!appState.candlesBlown || appState.cakeCut || deltaY <= 0) return;
+
+          const rect = cakeStage.getBoundingClientRect();
+          const inViewport = rect.top < window.innerHeight * 0.88 && rect.bottom > window.innerHeight * 0.12;
+          if (inViewport) {
+            const nextPct = appState.cutProgress + deltaY * 0.65;
+            updateKnifeVisualProgress(nextPct);
+          }
+        }, { passive: true });
+      }
+
+      /* =====================================================================
+       * ANTI-SPAM MULTI-POSITION SKY LANTERN PERMUTATIONS (STEP 3)
+       * Launches across shuffled lanes (10%, 22%, 35%, 65%, 78%, 90% vw)
+       * inside #lantern-sky-overlay (z-index: 9999) above every UI element
+       * ===================================================================== */
+      const LANTERN_CORRIDOR_LANES = [10, 22, 35, 65, 78, 90];
+
+      function getNextShuffledLanternLane() {
+        if (appState.lanternLaneBag.length === 0) {
+          const copy = [...LANTERN_CORRIDOR_LANES];
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          appState.lanternLaneBag = copy;
+        }
+        return appState.lanternLaneBag.pop();
+      }
+
+      function releaseSkyLantern(wishText) {
+        const layer = document.getElementById('lantern-sky-overlay');
+        if (!layer) return;
+
+        // 550ms anti-spam cooldown prevents rapid-tap overlap
+        const now = Date.now();
+        if (now - appState.lastLanternTime < 550) {
+          return;
+        }
+        appState.lastLanternTime = now;
+
+        // Cap simultaneous active lanterns at 10 for smooth mobile performance
+        if (appState.activeLanternCount >= 10 && layer.firstElementChild) {
+          layer.firstElementChild.remove();
+          appState.activeLanternCount = Math.max(0, appState.activeLanternCount - 1);
+        }
+
+        const cleanWish = (wishText || 'Chapter 25 • Hrishirich').trim();
+        const laneLeftPct = getNextShuffledLanternLane();
+        const isLeftSide = laneLeftPct < 50;
+
+        // Varied depth scale, curved S-drift vectors, tilt angles & ascent durations
+        const scale = (0.76 + Math.random() * 0.30).toFixed(2);
+        const durationSec = (7.5 + Math.random() * 2.8).toFixed(2);
+        const startBottomVh = (6 + Math.random() * 12).toFixed(1);
+        const swayA = isLeftSide ? `${16 + Math.round(Math.random() * 18)}px` : `-${16 + Math.round(Math.random() * 18)}px`;
+        const swayB = isLeftSide ? `-${12 + Math.round(Math.random() * 14)}px` : `${12 + Math.round(Math.random() * 14)}px`;
+        const swayC = isLeftSide ? `${20 + Math.round(Math.random() * 20)}px` : `-${10 + Math.round(Math.random() * 14)}px`;
+        const tiltStart = `${(Math.random() * 8 - 4).toFixed(1)}deg`;
+        const tiltMid = `${(Math.random() * 8 - 4).toFixed(1)}deg`;
+        const tiltEnd = `${(Math.random() * 6 - 3).toFixed(1)}deg`;
+
+        const lantern = document.createElement('div');
+        lantern.className = 'wish-lantern sky-lantern-node fixed flex flex-col items-center';
+        lantern.style.left = `${laneLeftPct}vw`;
+        lantern.style.bottom = `${startBottomVh}vh`;
+        lantern.style.zIndex = '9999';
+        lantern.style.setProperty('--lantern-scale', scale);
+        lantern.style.setProperty('--ascend-dur', `${durationSec}s`);
+        lantern.style.setProperty('--sway-a', swayA);
+        lantern.style.setProperty('--sway-b', swayB);
+        lantern.style.setProperty('--sway-c', swayC);
+        lantern.style.setProperty('--tilt-start', tiltStart);
+        lantern.style.setProperty('--tilt-mid', tiltMid);
+        lantern.style.setProperty('--tilt-end', tiltEnd);
+
+        lantern.innerHTML = `
+          <div class="relative w-20 sm:w-24 h-24 sm:h-28 rounded-t-3xl rounded-b-xl bg-gradient-to-b from-amber-200 via-amber-400 to-orange-500 shadow-[0_0_44px_rgba(251,191,36,0.88)] border border-amber-100/95 flex items-center justify-center p-2 text-center overflow-hidden">
+            <div class="lantern-candle-core absolute bottom-1.5 left-1/2 w-5 h-6 rounded-full bg-white blur-[3px] pointer-events-none"></div>
+            <span class="relative z-10 font-cormorant font-bold text-[11px] sm:text-xs text-[#2b1405] leading-tight">
+              ${cleanWish.replace(/</g, '&lt;')}
+            </span>
+          </div>
+          <div class="w-7 h-2 rounded-b-md bg-amber-950/90 shadow-md"></div>
+        `;
+
+        layer.appendChild(lantern);
+        appState.activeLanternCount++;
+
+        const burstX = (laneLeftPct / 100) * window.innerWidth;
+        const burstY = window.innerHeight * (1 - Number(startBottomVh) / 100);
+        spawnSparkleBurst(burstX, burstY, 32);
+        showToast(`Wish lantern drifting toward the Full Moon: “${cleanWish}” 🏮`);
+
+        setTimeout(() => {
+          if (lantern.parentNode) {
+            lantern.remove();
+            appState.activeLanternCount = Math.max(0, appState.activeLanternCount - 1);
+          }
+        }, Number(durationSec) * 1000 + 150);
+      }
+
+      /* =====================================================================
+       * 6. 8-LETTER H-R-I-S-H-I-K-A DECK & MORNING vs EVENING DUALITY
+       * ===================================================================== */
+      const HRISHIKA_LETTERS_FULL = [
+        {
+          letter: 'H',
+          title: 'Hrishirich',
+          desc: 'Harmonious energy that instantly lights up the room.'
+        },
+        {
+          letter: 'R',
+          title: 'Radiant Clarity',
+          desc: 'Relentless in chasing excellence across every domain she touches.'
+        },
+        {
+          letter: 'I',
+          title: 'Inspired Creator',
+          desc: 'Intuitive and deeply caring, always knowing how to be there.'
+        },
+        {
+          letter: 'S',
+          title: 'Steadfast Faith',
+          desc: 'Sincere in every word, promise, and effort.'
+        },
+        {
+          letter: 'H',
+          title: 'Heart of Gold',
+          desc: 'Honest to the core, never afraid to speak her truth.'
+        },
+        {
+          letter: 'I',
+          title: 'Iconic Presence',
+          desc: 'Irreplaceable presence—once you know her, nobody compares.'
+        },
+        {
+          letter: 'K',
+          title: 'Kindred Soul',
+          desc: 'Keen & Courageous—sharp analytical mind, zero hesitation to try something new, and bold enough to own every domain she enters.'
+        },
+        {
+          letter: 'A',
+          title: 'Author in the Making',
+          desc: 'Authentic, unapologetically herself in everything she does.'
+        }
+      ];
+
+      function renderAcrosticDeck() {
+        const grid = document.getElementById('acrosticCardsGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        const list = appState.version === 'v2'
+          ? HRISHIKA_LETTERS_FULL
+          : HRISHIKA_LETTERS_FULL.slice(0, 4);
+
+        list.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'flip-scene h-64 sm:h-72 cursor-pointer select-none';
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', `${item.letter}: ${item.desc}`);
+          card.setAttribute('aria-pressed', 'false');
+
+          card.innerHTML = `
+            <div class="flip-inner">
+              <div class="flip-face glass-panel acrostic-card flex flex-col items-center justify-center p-6 text-center">
+                <span class="font-vibes text-8xl sm:text-9xl text-white lunar-glow leading-none" aria-hidden="true">
+                  ${item.letter}
+                </span>
+                <span class="mt-5 text-[10px] uppercase tracking-[0.2em] text-slate-400">
+                  Hover or tap to reveal
+                </span>
+              </div>
+
+              <div class="flip-face flip-back glass-panel acrostic-card flex flex-col items-center justify-center p-6 sm:p-7 text-center" aria-hidden="true">
+                <p class="font-cormorant italic text-xl sm:text-[22px] text-white leading-relaxed">
+                  ${item.desc}
+                </p>
+              </div>
+            </div>
+          `;
+
+          const setFlipped = (flipped) => {
+            card.classList.toggle('is-flipped', flipped);
+            card.setAttribute('aria-pressed', String(flipped));
+            card.querySelector('.flip-back').setAttribute('aria-hidden', String(!flipped));
+          };
+          card.addEventListener('click', () => {
+            if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+              setFlipped(!card.classList.contains('is-flipped'));
+            }
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setFlipped(!card.classList.contains('is-flipped'));
+            }
+          });
+          grid.appendChild(card);
+        });
+
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.killTweensOf(grid.children);
+          ScrollTrigger.getAll().filter((trigger) => trigger.trigger === grid).forEach((trigger) => trigger.kill());
+          gsap.set(grid.children, { autoAlpha: 0, y: 42, rotateX: -7 });
+          gsap.to(grid.children, {
+            autoAlpha: 1,
+            y: 0,
+            rotateX: 0,
+            duration: 0.8,
+            stagger: 0.13,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: grid,
+              start: 'top 82%',
+              once: true
+            }
+          });
+          ScrollTrigger.refresh();
+        } else {
+          grid.classList.add('cards-visible');
+        }
+      }
+
+      const DUALITY_CARDS_DATA = [
+        {
+          title: 'The Morning vs. Afternoon Duality',
+          saintLabel: '8:00 AM • Saint Mode',
+          saintText: 'Peaceful, spiritual, reciting Hanuman Chalisa, drinking water, calculating macros.',
+          unfilteredLabel: '4:00 PM • Unfiltered Mode',
+          unfilteredText: "Calling her favorite person 'Behenchod' and 'Loda' out of pure affection."
+        },
+        {
+          title: 'The Diet vs. Reality Check',
+          saintLabel: 'Her Brain • Saint Mode',
+          saintText: 'Clean eating, high protein, stay slim and fit.',
+          unfilteredLabel: 'Her Soul • Unfiltered Mode',
+          unfilteredText: 'One whiff of Chole Bhature—or even a simple, normal-temperature Gulab Jamun—and the diet plan goes on temporary leave.'
+        },
+        {
+          title: 'The Dahi Supremacy',
+          saintLabel: 'Rule #1 • Saint Mode',
+          saintText: 'Dahi goes with literally everything.',
+          unfilteredLabel: 'The Final Word • Unfiltered Mode',
+          unfilteredText: 'And if nothing else works? A bowl of dahi alone is enough to fill her stomach and call it a meal.'
+        },
+        {
+          title: 'The Mood-Based Artist',
+          saintLabel: 'Creative Soul • Saint Mode',
+          saintText: 'A soulful singing session, a dance, a deep poem, or a modern sketch—every mood has its own art.',
+          unfilteredLabel: 'Afternoon Forecast • Unfiltered Mode',
+          unfilteredText: 'May randomly break into a soulful singing session, choreograph a dance, write a deep poem, or start a modern sketch—all in the same afternoon.'
+        },
+      ];
+
+      function renderDualityCards() {
+        const container = document.getElementById('dualityCardsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const isUnfiltered = appState.dualityMode === 'evening';
+        DUALITY_CARDS_DATA.forEach((item, index) => {
+          const card = document.createElement('article');
+          card.className = 'duality-roast-card glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-white/15 bg-[#080a10]/80';
+          card.innerHTML = `
+            <div>
+              <span class="inline-block px-3.5 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold mb-4 ${
+                isUnfiltered
+                  ? 'bg-amber-300 text-[#05070d]'
+                  : 'bg-white/10 text-champagne border border-white/15'
+              }">
+                ${isUnfiltered ? item.unfilteredLabel : item.saintLabel}
+              </span>
+              <h3 class="font-playfair font-semibold text-2xl text-white mb-3">
+                ${item.title}
+              </h3>
+              <p class="font-cormorant text-xl sm:text-[22px] text-slate-200/95 leading-relaxed">
+                ${isUnfiltered ? item.unfilteredText : item.saintText}
+              </p>
+             
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (window.gsap && !prefersReducedMotion) {
+          gsap.fromTo(container.children,
+            { autoAlpha: 0, y: 18, scale: 0.985 },
+            { autoAlpha: 1, y: 0, scale: 1, duration: 0.48, stagger: 0.06, ease: 'back.out(1.15)', clearProps: 'transform' }
+          );
+        }
+      }
+
+      /* =====================================================================
+       * 7. VERSION SWITCHER (v2.0 CURRENT vs v1.0 PREVIOUS)
+       * ===================================================================== */
+      function applyVersionState(targetVersion) {
+        appState.version = targetVersion;
+        const isV2 = targetVersion === 'v2';
+
+        const btnV2 = document.getElementById('btnVersionV2');
+        const btnV1 = document.getElementById('btnVersionV1');
+        const v1Banner = document.getElementById('v1PreviewBanner');
+
+        // Legacy version controls are optional in the current single-version layout.
+        if (btnV2 && btnV1) {
+          if (isV2) {
+            btnV2.className = 'min-h-[36px] px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer bg-white text-[#05070d]';
+            btnV1.className = 'min-h-[36px] px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer text-slate-300 hover:text-white';
+          } else {
+            btnV1.className = 'min-h-[36px] px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer bg-amber-300 text-[#05070d]';
+            btnV2.className = 'min-h-[36px] px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer text-slate-300 hover:text-white';
+          }
+        }
+        if (v1Banner) v1Banner.classList.toggle('hidden', isV2);
+
+        document.querySelectorAll('.v2-only-block').forEach((el) => {
+          el.classList.toggle('hidden', !isV2);
+        });
+
+        const dualityHeading = document.getElementById('dualitySectionHeading');
+        const btnMorning = document.getElementById('btnDualityMorning');
+        const btnEvening = document.getElementById('btnDualityEvening');
+
+        if (isV2) {
+          dualityHeading.textContent = 'Saint Mode ↔ Unfiltered Mode';
+          btnMorning.textContent = '✨ Saint Mode';
+          btnEvening.textContent = '🔥 Unfiltered Mode';
+        } else {
+          dualityHeading.textContent = 'Saint Mode ↔ Unfiltered Mode';
+          btnMorning.textContent = '✨ Saint Mode';
+          btnEvening.textContent = '🔥 Unfiltered Mode';
+        }
+
+        const comfortBody = document.getElementById('comfortRitualsBody');
+        const comfortFooter = document.getElementById('comfortRitualsFooter');
+        if (isV2) {
+          comfortBody.innerHTML =
+            'Authentic <span class="text-champagne font-semibold">Filter Coffee</span> to fuel deep focus, <span class="text-champagne font-semibold">Chole Bhature</span> for cheat-day royalty, and <span class="text-champagne font-semibold">Dahi</span>—officially certified as the universal cure for everything.';
+          comfortFooter.textContent = 'Filter Coffee • Chole Bhature • Dahi';
+        } else {
+          comfortBody.innerHTML =
+            'One plate of <span class="text-champagne font-semibold">Chole Bhature</span> or <span class="text-champagne font-semibold">Gulab Jamun</span> and the diet takes a holiday—while <span class="text-champagne font-semibold">Dahi</span> fixes almost everything.';
+          comfortFooter.textContent = 'Chole Bhature • Gulab Jamun • Dahi';
+        }
+
+        renderAcrosticDeck();
+        renderDualityCards();
+      }
+
+      /* =====================================================================
+       * 9. SILVER & GOLD FIREWORKS CANVAS
+       * ===================================================================== */
+      const sparks = [];
+      let fwCtx = null;
+
+      function initFireworksCanvas() {
+        const canvas = document.getElementById('fireworksCanvas');
+        if (!canvas) return;
+        fwCtx = canvas.getContext('2d');
+
+        const resize = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resize();
+        window.addEventListener('resize', resize);
+
+        const tick = () => {
+          fwCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const p = sparks[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.13;
+            p.vx *= 0.985;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0) {
+              sparks.splice(i, 1);
+              continue;
+            }
+
+            fwCtx.save();
+            fwCtx.globalAlpha = Math.max(0, p.alpha);
+            fwCtx.fillStyle = p.color;
+            fwCtx.shadowColor = p.color;
+            fwCtx.shadowBlur = 10;
+            fwCtx.beginPath();
+            fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            fwCtx.fill();
+            fwCtx.restore();
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      function spawnSparkleBurst(x, y, count = 85) {
+        const colors = ['#ffffff', '#f5e6c8', '#fbbf24', '#fde047', '#cbd5e1'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 8.2 + 2;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.2,
+            alpha: 1,
+            decay: Math.random() * 0.013 + 0.008,
+            size: Math.random() * 3.5 + 1.6,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      function launchFireworksSalvo() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        spawnSparkleBurst(w * 0.5, h * 0.35, 110);
+        setTimeout(() => spawnSparkleBurst(w * 0.25, h * 0.26, 90), 350);
+        setTimeout(() => spawnSparkleBurst(w * 0.75, h * 0.28, 90), 700);
+        setTimeout(() => spawnSparkleBurst(w * 0.5, h * 0.2, 115), 1050);
+      }
+
+      /* =====================================================================
+       * 10. THREE.JS 3D FULL MOON, STARFIELD & CELESTIAL BALLOONS
+       * ===================================================================== */
+      function initThreeFullMoonBackground() {
+        const canvas = document.getElementById('threeMoonCanvas');
+        if (!canvas || !window.THREE) return;
+
+        const isMobile = window.innerWidth < 768;
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 200);
+        camera.position.set(0, 0, 26);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+
+        const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.45);
+        keyLight.position.set(8, 12, 16);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.PointLight(0xfde68a, 0.9, 65);
+        rimLight.position.set(-10, 6, 12);
+        scene.add(rimLight);
+
+        const texCanvas = document.createElement('canvas');
+        texCanvas.width = 512;
+        texCanvas.height = 256;
+        const tCtx = texCanvas.getContext('2d');
+        tCtx.fillStyle = '#f1f5f9';
+        tCtx.fillRect(0, 0, 512, 256);
+
+        for (let i = 0; i < 95; i++) {
+          const cx = Math.random() * 512;
+          const cy = Math.random() * 256;
+          const r = Math.random() * 22 + 3;
+          const g = tCtx.createRadialGradient(cx, cy, r * 0.1, cx, cy, r);
+          g.addColorStop(0, 'rgba(100, 116, 139, 0.25)');
+          g.addColorStop(0.75, 'rgba(148, 163, 184, 0.12)');
+          g.addColorStop(1, 'rgba(241, 245, 249, 0)');
+          tCtx.fillStyle = g;
+          tCtx.beginPath();
+          tCtx.arc(cx, cy, r, 0, Math.PI * 2);
+          tCtx.fill();
+        }
+        const moonTex = new THREE.CanvasTexture(texCanvas);
+
+        const moonMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(isMobile ? 2.5 : 3.4, 48, 48),
+          new THREE.MeshStandardMaterial({
+            map: moonTex,
+            bumpMap: moonTex,
+            bumpScale: 0.06,
+            roughness: 0.78,
+            metalness: 0.05,
+            emissive: new THREE.Color(0xf8fafc),
+            emissiveIntensity: 0.22
+          })
+        );
+        moonMesh.position.set(isMobile ? 3.1 : 6.4, isMobile ? 6.6 : 5.4, -4);
+        scene.add(moonMesh);
+
+        const haloCanvas = document.createElement('canvas');
+        haloCanvas.width = 256;
+        haloCanvas.height = 256;
+        const hCtx = haloCanvas.getContext('2d');
+        const hGrad = hCtx.createRadialGradient(128, 128, 26, 128, 128, 128);
+        hGrad.addColorStop(0, 'rgba(255, 250, 240, 0.45)');
+        hGrad.addColorStop(0.45, 'rgba(226, 232, 240, 0.15)');
+        hGrad.addColorStop(1, 'rgba(5, 7, 13, 0)');
+        hCtx.fillStyle = hGrad;
+        hCtx.fillRect(0, 0, 256, 256);
+
+        const haloSprite = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: new THREE.CanvasTexture(haloCanvas),
+            transparent: true,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        const hScale = isMobile ? 12.5 : 17;
+        haloSprite.scale.set(hScale, hScale, 1);
+        haloSprite.position.copy(moonMesh.position);
+        scene.add(haloSprite);
+
+        const starCount = isMobile ? 240 : 500;
+        const starPos = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+          starPos[i * 3] = (Math.random() - 0.5) * 65;
+          starPos[i * 3 + 1] = (Math.random() - 0.5) * 55;
+          starPos[i * 3 + 2] = (Math.random() - 0.5) * 35 - 8;
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const starPoints = new THREE.Points(
+          starGeo,
+          new THREE.PointsMaterial({ color: 0xffffff, size: isMobile ? 0.14 : 0.16, transparent: true, opacity: 0.8 })
+        );
+        scene.add(starPoints);
+
+        // Frosted-White, Metallic-Obsidian & Matte-Black 3D Balloons
+        const balloonCount = isMobile ? 10 : 18;
+        const balloons = [];
+        const bGeo = new THREE.SphereGeometry(0.68, 28, 28);
+        bGeo.scale(0.92, 1.16, 0.92);
+
+        const bMats = [
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25, metalness: 0.78 }),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3, metalness: 0.75 }),
+          new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.6, metalness: 0.22 })
+        ];
+
+        for (let i = 0; i < balloonCount; i++) {
+          const mesh = new THREE.Mesh(bGeo, bMats[i % bMats.length]);
+          mesh.position.set(
+            (Math.random() - 0.5) * (isMobile ? 16 : 32),
+            (Math.random() - 0.5) * 28,
+            (Math.random() - 0.5) * 14 - 2
+          );
+          mesh.scale.multiplyScalar(Math.random() * 0.42 + 0.65);
+          scene.add(mesh);
+          balloons.push({
+            mesh,
+            speedY: Math.random() * 0.013 + 0.007,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        let ptrX = 0;
+        let ptrY = 0;
+        window.addEventListener('pointermove', (e) => {
+          ptrX = (e.clientX / window.innerWidth - 0.5) * 2;
+          ptrY = -(e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const loop = () => {
+          requestAnimationFrame(loop);
+          moonMesh.rotation.y += 0.0018;
+          starPoints.rotation.y += 0.00035;
+
+          const scrollRatio = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+          camera.position.x += (ptrX * 1.4 - camera.position.x) * 0.04;
+          camera.position.y += (ptrY * 1.1 - scrollRatio * 2.5 - camera.position.y) * 0.04;
+          camera.lookAt(0, -scrollRatio * 1.5, 0);
+
+          balloons.forEach((b) => {
+            b.mesh.position.y += b.speedY;
+            b.phase += 0.012;
+            b.mesh.position.x += Math.sin(b.phase) * 0.008;
+            if (b.mesh.position.y > 16) b.mesh.position.y = -16;
+          });
+
+          renderer.render(scene, camera);
+        };
+        loop();
+      }
+
+      /* =====================================================================
+       * 11. EVENT BINDINGS & BOOTSTRAP
+       * ===================================================================== */
+      function bindAllEvents() {
+        const welcomeModal = document.getElementById('welcomeGateModal');
+        const enterMicBtn = document.getElementById('enterWithMicBtn');
+        const enterNoMicBtn = document.getElementById('enterWithoutMicBtn');
+
+        // Welcome Modal: Enter with Mic & Ambient Melody
+        enterMicBtn.addEventListener('click', async () => {
+          // Start playback and dismiss the gate immediately; microphone permission can take time.
+          const melodyStarted = startAmbientMelody();
+          welcomeModal.classList.add('hidden');
+          const micPermission = requestMicPermissionUpfront();
+          const granted = await micPermission;
+          if (!melodyStarted) {
+            showToast('Welcome! Audio is unavailable in this browser — check sound settings.');
+          } else if (granted) {
+            showToast('Welcome, Hrishirich! Mic Live & Ambient Melody active ✨');
+          } else {
+            showToast('Welcome, Hrishirich! Ambient Melody on — Tap Mode ready ✨');
+          }
+        });
+
+        // Welcome Modal: Enter in Tap Mode
+        enterNoMicBtn.addEventListener('click', () => {
+          const melodyStarted = startAmbientMelody();
+          appState.micReady = false;
+          updateMicStatusUI();
+          welcomeModal.classList.add('hidden');
+          showToast(melodyStarted
+            ? 'Welcome, Hrishirich! Tap Mode ready — Ambient Melody on ✨'
+            : 'Welcome! Tap Mode ready; audio is unavailable in this browser.');
+        });
+
+        // Version Switcher & Changelog Modal
+        const btnVersionV2 = document.getElementById('btnVersionV2');
+        const btnVersionV1 = document.getElementById('btnVersionV1');
+        const bannerReturnV2Btn = document.getElementById('bannerReturnV2Btn');
+        if (btnVersionV2) btnVersionV2.addEventListener('click', () => {
+          applyVersionState('v2');
+          showToast('Switched to v2.0 Current');
+        });
+        if (btnVersionV1) btnVersionV1.addEventListener('click', () => {
+          applyVersionState('v1');
+          showToast('Viewing v1.0 Previous layout');
+        });
+        if (bannerReturnV2Btn) bannerReturnV2Btn.addEventListener('click', () => {
+          applyVersionState('v2');
+          showToast('Returned to v2.0 Current');
+        });
+
+        const changelogModal = document.getElementById('changelogModal');
+        const openChangelogBtn = document.getElementById('openChangelogBtn');
+        if (openChangelogBtn) openChangelogBtn.addEventListener('click', () => {
+          changelogModal.classList.remove('hidden');
+          changelogModal.classList.add('flex');
+        });
+        document.getElementById('closeChangelogBtn').addEventListener('click', () => {
+          changelogModal.classList.add('hidden');
+          changelogModal.classList.remove('flex');
+        });
+        changelogModal.addEventListener('click', (e) => {
+          if (e.target === changelogModal) {
+            changelogModal.classList.add('hidden');
+            changelogModal.classList.remove('flex');
+          }
+        });
+
+        // Top Bar Controls
+        document.getElementById('topMicPill').addEventListener('click', async () => {
+          if (appState.micReady) {
+            showToast('Microphone is live and listening for your candle wish!');
+          } else {
+            const ok = await requestMicPermissionUpfront();
+            showToast(ok ? 'Mic Live!' : 'Using Tap Mode for candles.');
+          }
+        });
+
+        document.getElementById('topMusicPill').addEventListener('click', toggleAmbientMelody);
+        document.getElementById('cardMusicPlayBtn').addEventListener('click', toggleAmbientMelody);
+
+        // Hero Gift Box Unwrap
+        let giftOpened = false;
+        const unwrapGift = () => {
+          const stage = document.getElementById('luxuryGiftStage');
+          const btn = document.getElementById('unwrapChapterBtn');
+          if (!giftOpened) {
+            giftOpened = true;
+            stage.classList.add('gift-unwrapped');
+            btn.textContent = 'Chapter 25 Unwrapped • Scroll Below ↓';
+          }
+          const rect = stage.getBoundingClientRect();
+          spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.45, 115);
+        };
+        document.getElementById('giftBoxTrigger').addEventListener('click', unwrapGift);
+        document.getElementById('unwrapChapterBtn').addEventListener('click', unwrapGift);
+
+        // Creative Spectrum Tab (Sketching <-> Dancing)
+        document.querySelectorAll('.creative-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.creativeTab = btn.dataset.creativeTab;
+            document.querySelectorAll('.creative-tab-btn').forEach((b) => {
+              const active = b.dataset.creativeTab === appState.creativeTab;
+              b.className = active
+                ? 'creative-tab-btn px-2.5 py-1 rounded-full text-[10px] font-semibold bg-white text-[#05070d] cursor-pointer'
+                : 'creative-tab-btn px-2.5 py-1 rounded-full text-[10px] font-medium text-slate-300 hover:text-white cursor-pointer';
+            });
+
+            const titleEl = document.getElementById('creativeProgTitle');
+            const bodyEl = document.getElementById('creativeProgBody');
+            if (appState.creativeTab === 'sketching') {
+              titleEl.textContent = 'Modern Sketching';
+              bodyEl.textContent =
+                'Clean, expressive sketchbook lines that capture quiet emotion and detail—where stillness turns into visual art.';
+            } else {
+              titleEl.textContent = 'Fearless Dancing';
+              bodyEl.textContent =
+                'Owning the rhythm and lighting up the entire room the moment she starts dancing—pure energy in motion.';
+            }
+          });
+        });
+
+        // Morning vs. Evening Duality Mode Switcher
+        document.querySelectorAll('.duality-mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.dualityMode = btn.dataset.dualityMode;
+            document.querySelectorAll('.duality-mode-btn').forEach((b) => {
+              const active = b.dataset.dualityMode === appState.dualityMode;
+              b.setAttribute('aria-pressed', String(active));
+              b.className = active
+                ? 'duality-mode-btn min-h-[44px] px-4 sm:px-5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer bg-white text-[#05070d]'
+                : 'duality-mode-btn min-h-[44px] px-4 sm:px-5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer text-slate-300 hover:text-white';
+            });
+            renderDualityCards();
+          });
+        });
+
+        // Cake Finale Step 1: Blow Candles
+        document.getElementById('tapBlowCandlesBtn').addEventListener('click', extinguishCandlesAndCelebrate);
+
+        // Cake Finale Step 2: One-Tap Slice Button + Multi-Modal Swipe/Scroll
+        document.getElementById('makeFirstCutBtn').addEventListener('click', performCakeCut);
+        initMultiModalCakeSlicing();
+
+        // Cake Finale Step 3: Release Wish Lantern (Anti-Spam Multi-Position)
+        document.querySelectorAll('.wish-chip-btn').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            document.getElementById('lanternWishInput').value = chip.dataset.wishChip;
+          });
+        });
+        document.getElementById('releaseLanternBtn').addEventListener('click', () => {
+          const val = document.getElementById('lanternWishInput').value;
+          releaseSkyLantern(val);
+        });
+
+
+      }
+
+      window.addEventListener('load', () => {
+        // Bind interactive controls first so a WebGL/canvas failure cannot disable the page.
+        bindAllEvents();
+        applyVersionState('v2');
+        try { initFireworksCanvas(); } catch (error) { console.warn('Fireworks unavailable:', error); }
+        try { initThreeFullMoonBackground(); } catch (error) { console.warn('3D moon background unavailable:', error); }
+      });
+    })();
+  </script>
+</body>
+</html>
