@@ -1835,7 +1835,7 @@
             if (progressBar) progressBar.style.width = `${breathPct}%`;
             if (pctLabel) pctLabel.textContent = `${breathPct}%`;
 
-            if (breathPct >= 100 && rms >= 0.14 && lowFreqAvg >= 18) {
+            if (breathPct >= 100) {
               if (!blowStartedAt) blowStartedAt = performance.now();
               if (performance.now() - blowStartedAt >= 450) {
                 extinguishCandlesAndCelebrate();
