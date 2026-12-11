@@ -70,6 +70,47 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
     }
 
+    .standard-card {
+      --card-accent: #f5e6c8;
+      --card-glow: rgba(245,230,200,.14);
+      position: relative; isolation: isolate; overflow: hidden; min-height: 16rem;
+      border: 1px solid rgba(245,230,200,.22); border-radius: 1.5rem; padding: 1.45rem;
+      background: radial-gradient(ellipse at 92% 0%, var(--card-glow), transparent 58%), linear-gradient(145deg, rgba(255,255,255,.07), rgba(7,9,16,.86));
+      box-shadow: 0 18px 48px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.07);
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .standard-card::before { content:""; position:absolute; inset:0 18% auto; height:1px; background:linear-gradient(90deg,transparent,var(--card-accent),transparent); opacity:.7; }
+    .standard-card-number { position:absolute; z-index:-1; right:.8rem; top:-1.15rem; color:var(--card-accent); opacity:.08; font:600 8rem/.95 'Cormorant Garamond',Georgia,serif; pointer-events:none; }
+    .standard-card-kicker { color:var(--card-accent); font:600 .66rem/1.4 'Plus Jakarta Sans',system-ui,sans-serif; letter-spacing:.19em; text-transform:uppercase; }
+    .standard-card h3 { max-width:12ch; text-wrap:balance; }
+    @media (hover:hover) { .standard-card:hover { transform:translateY(-5px); border-color:var(--card-accent); box-shadow:0 24px 55px rgba(0,0,0,.34),0 0 28px var(--card-glow); } }
+    @media (prefers-reduced-motion:reduce) { .standard-card { transition:none; } .standard-card:hover { transform:none; } }
+    .story-art-showcase { display:grid; grid-template-areas:"scene"; width:min(100%, 62rem); margin:0 auto; }
+    .story-art-showcase .showcase-slide { grid-area:scene; opacity:0; visibility:hidden; transform:translateX(1.25rem) scale(.99); pointer-events:none; transition:opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1), visibility .65s; }
+    .story-art-showcase .showcase-slide.is-active { opacity:1; visibility:visible; transform:translateX(0) scale(1); pointer-events:auto; }
+    .story-art-showcase .showcase-slide img { aspect-ratio:1376 / 768; object-fit:contain; }
+    .story-art-showcase .showcase-slide figcaption { min-height:3.5rem; font-size:clamp(1.1rem,2vw,1.35rem); }
+    .story-showcase-controls { display:flex; align-items:center; justify-content:center; gap:1.1rem; margin:1.1rem auto 0; }
+    .story-showcase-arrow { display:inline-grid; width:2.75rem; height:2.75rem; place-items:center; border:1px solid rgba(245,230,200,.32); border-radius:999px; background:rgba(255,255,255,.055); color:#f5e6c8; font-size:1.2rem; transition:background .2s ease, transform .2s ease; }
+    .story-showcase-arrow:hover { background:rgba(245,230,200,.15); transform:scale(1.06); }
+    .story-showcase-counter { min-width:6.7rem; color:rgba(226,232,240,.72); font:600 .68rem/1.4 'Plus Jakarta Sans',system-ui,sans-serif; letter-spacing:.16em; text-align:center; text-transform:uppercase; }
+    .story-showcase-dots { display:flex; justify-content:center; align-items:center; gap:.45rem; margin:.85rem auto 0; }
+    .story-showcase-dot { width:.5rem; height:.5rem; padding:0; border:0; border-radius:999px; background:rgba(255,255,255,.3); transition:width .25s ease, background .25s ease; }
+    .story-showcase-dot[aria-pressed="true"] { width:1.65rem; background:#f5e6c8; }
+    .story-showcase-hint { margin:.65rem 0 0; color:rgba(226,232,240,.55); font:500 .68rem/1.4 'Plus Jakarta Sans',system-ui,sans-serif; letter-spacing:.08em; text-align:center; }
+    #chibiCelebrationPanel .story-art-frame { width:min(100%, 58rem); margin:0 auto; border-color:rgba(245,230,200,.58); box-shadow:0 24px 58px rgba(0,0,0,.42),0 0 42px rgba(245,190,105,.16); }
+    #chibiCelebrationPanel h3 { margin:.45rem auto 1rem; color:#fff; font:600 clamp(1.3rem,2.7vw,1.8rem)/1.3 'Playfair Display',Georgia,serif; }
+    .ritual-sticky-heading { position:sticky; top:4.35rem; z-index:25; height:0; width:min(100%,30rem); margin:0 auto; pointer-events:none; }
+    .ritual-sticky-content { position:absolute; top:.65rem; left:50%; width:max-content; max-width:calc(100vw - 2rem); transform:translate(-50%,-.5rem); opacity:0; visibility:hidden; padding:.55rem 1rem; border:1px solid rgba(245,230,200,.32); border-radius:999px; background:rgba(5,7,13,.9); box-shadow:0 10px 30px rgba(0,0,0,.38); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:opacity .25s ease, transform .25s ease, visibility .25s; text-align:center; }
+    .ritual-sticky-content span { display:block; color:rgba(245,230,200,.8); font:600 .55rem/1.3 'Plus Jakarta Sans',system-ui,sans-serif; letter-spacing:.15em; text-transform:uppercase; }
+    .ritual-sticky-content strong { display:block; margin-top:.12rem; color:white; font:600 .85rem/1.3 'Playfair Display',Georgia,serif; }
+    #finaleRitualSection.ritual-heading-away .ritual-sticky-content { transform:translate(-50%,0); opacity:1; visibility:visible; }
+    @media (prefers-reduced-motion:reduce) {
+      .story-art-showcase .showcase-slide, .story-showcase-arrow, .story-showcase-dot { transition:none; }
+      .story-art-showcase .showcase-slide { transform:none; }
+      .ritual-sticky-content { transition:none; }
+    }
+
 
 
     /* Inline chibi story art: preserve the artwork's complete baked-in frame. */
@@ -117,9 +158,47 @@
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
-      scrollbar-width: thin;
-      padding: 0 0.25rem 0.75rem;
+      scrollbar-width: none;
+      padding: 0.25rem 0.25rem 0.75rem;
       -webkit-overflow-scrolling: touch;
+    }
+    .story-art-trio::-webkit-scrollbar, .story-art-pair::-webkit-scrollbar { display: none; }
+    #milestonesBentoSection { position: relative; isolation: isolate; }
+    #milestonesBentoSection::before {
+      content: ""; position: absolute; z-index: -1; top: 3rem; left: 50%; width: min(92vw, 68rem); height: 34rem;
+      transform: translateX(-50%); pointer-events: none;
+      background: radial-gradient(ellipse, rgba(123, 100, 157, 0.13), transparent 68%);
+    }
+    .chapter-intro { max-width: 38rem; margin: 1rem auto 0; color: rgba(226,232,240,.75); font: italic clamp(1.15rem, 2vw, 1.45rem)/1.55 'Cormorant Garamond', Georgia, serif; }
+    .chapter-story { margin-top: 2.25rem; }
+    .chapter-story .story-art-frame {
+      position: relative; border-color: rgba(245,230,200,.25); border-radius: 1.35rem;
+      background: rgba(9,11,19,.72); box-shadow: 0 16px 40px rgba(0,0,0,.34);
+      transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+    }
+    @media (hover: hover) {
+      .chapter-story .story-art-frame:hover { transform: translateY(-4px); border-color: rgba(245,230,200,.55); box-shadow: 0 22px 48px rgba(0,0,0,.4), 0 0 28px rgba(245,230,200,.08); }
+    }
+    .chapter-story .story-art-frame img { aspect-ratio: 1376 / 768; }
+    .chapter-story .story-art-frame figcaption { min-height: 3.8rem; display: flex; align-items: center; justify-content: center; font-size: 1.22rem; }
+    .chapter-support-card { min-height: 16rem; border-color: rgba(255,255,255,.1); transition: border-color .25s ease, background .25s ease; }
+    @media (hover: hover) { .chapter-support-card:hover { border-color: rgba(245,230,200,.3); background-color: rgba(255,255,255,.035); } }
+    .story-progress { display: none; }
+    @media (max-width: 719px) {
+      .chapter-story { grid-auto-columns: 91%; gap: .85rem; margin-left: -.25rem; margin-right: -.25rem; }
+      .chapter-story .story-art-frame { border-radius: 1.1rem; }
+      .chapter-story .story-art-frame figcaption { min-height: 3.3rem; }
+      .story-progress { display: flex; align-items: center; gap: .7rem; margin: .25rem .25rem 0; }
+      .story-progress-track { height: 2px; flex: 1; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.15); }
+      .story-progress-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: #f5e6c8; transition: width .18s ease-out; }
+      .story-progress-label { color: rgba(226,232,240,.65); font: 500 .65rem/1 'Plus Jakarta Sans',system-ui,sans-serif; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .chapter-story .story-art-frame, .chapter-support-card { transition: none; }
+      .chapter-story .story-art-frame:hover { transform: none; }
+      .story-progress-fill { transition: none; }
+      .gift-float, .flame-group, .knife-idle-hint, .lantern-candle-core, .eq-bar, .coffee-pose { animation: none !important; }
+      html { scroll-behavior: auto !important; }
     }
     .story-art-trio > .story-art-frame, .story-art-pair > .story-art-frame { scroll-snap-align: center; }
     .story-art-swipe-hint { margin: 0.25rem 0 0; color: rgba(226,232,240,0.7); font: 500 0.72rem/1.4 'Plus Jakarta Sans',system-ui,sans-serif; text-align: center; letter-spacing: 0.04em; }
@@ -286,10 +365,10 @@
       animation: smokeDrift 2.2s ease-out forwards;
     }
 
-    /* Step 2: Lock touch-action during cake swipe so finger drag never fights page scroll */
+    /* Step 2: Keep vertical page scrolling natural while accepting horizontal cake swipes. */
     #cakeStageContainer.is-cutting-mode {
-      touch-action: none;
-      cursor: grab;
+      touch-action: pan-y;
+      cursor: ew-resize;
     }
 
     #cakeStageContainer.is-cutting-mode:active {
@@ -390,9 +469,8 @@
        4. STICKY TOP NAVIGATION BAR (VERSION SWITCHER + CHANGELOG + CONTROLS)
        ======================================================================= -->
   <header class="fixed top-3 inset-x-0 z-30 px-3 sm:px-6 pointer-events-none">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+    <div class="w-full max-w-6xl mx-auto flex items-center justify-between gap-2">
 
-      <!-- Right: Microphone Status & Ambient Melody Controls -->
       <div class="pointer-events-auto flex items-center gap-2">
         <button
           id="topMicPill"
@@ -402,12 +480,15 @@
           <span id="topMicDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
           <span id="topMicText">Tap Mode</span>
         </button>
-
+      </div>
+      <div class="pointer-events-auto flex items-center gap-2">
         <button
           id="topMusicPill"
           type="button"
+          aria-pressed="false"
           class="glass-pill min-h-[42px] px-3 py-1.5 rounded-full inline-flex items-center gap-2 text-xs font-medium text-slate-200 hover:bg-white/15 transition-all cursor-pointer"
         >
+          <span id="topMusicIcon" aria-hidden="true" class="text-champagne text-[11px]">▶</span>
           <span id="topMusicDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
           <span id="topMusicText">Ambient Melody: Off</span>
         </button>
@@ -494,7 +575,7 @@
         </h2>
 
         <p class="font-cormorant italic text-xl sm:text-2xl text-slate-200/90 max-w-xl mx-auto mt-2">
-          “Under the December full moon, a chapter crafted exclusively for Hrishirich.”
+          “A quiet tribute to the calm strength and sharp mind of Hrishirich.”
         </p>
 
         <!-- Interactive Luxury Midnight-Velvet & Champagne-Silver Gift Box -->
@@ -592,38 +673,42 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-5">
-            <span class="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-semibold">01 • Clarity</span>
-            <h3 class="font-playfair font-bold text-xl text-white mt-1.5">Rich in Mind</h3>
+        <div id="hrishirichStandardCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="standard-card" style="--card-accent:#f5e6c8;--card-glow:rgba(245,230,200,.14)">
+            <span class="standard-card-number" aria-hidden="true">01</span>
+            <span class="standard-card-kicker">01 · Clarity</span>
+            <h3 class="font-playfair font-bold text-xl text-white mt-2">Rich in Mind</h3>
             <p class="font-cormorant text-lg text-slate-200/90 mt-2 leading-relaxed">
               Sharp analytical precision, structured problem-solving, and a mind that spots what everyone else misses.
             </p>
-          </div>
+          </article>
 
-          <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-5">
-            <span class="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-semibold">02 • Craft</span>
-            <h3 class="font-playfair font-bold text-xl text-white mt-1.5">Rich in Soul</h3>
+          <article class="standard-card" style="--card-accent:#d8c5f2;--card-glow:rgba(183,153,225,.15)">
+            <span class="standard-card-number" aria-hidden="true">02</span>
+            <span class="standard-card-kicker">02 · Craft</span>
+            <h3 class="font-playfair font-bold text-xl text-white mt-2">Rich in Soul</h3>
             <p class="font-cormorant text-lg text-slate-200/90 mt-2 leading-relaxed">
               Expressive sketching, fearless dancing, heartfelt shayari, and authoring her own book.
             </p>
-          </div>
+          </article>
 
-          <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-5">
-            <span class="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-semibold">03 • Devotion</span>
-            <h3 class="font-playfair font-bold text-xl text-white mt-1.5">Rich in Heart</h3>
+          <article class="standard-card" style="--card-accent:#f3bd8b;--card-glow:rgba(230,157,91,.15)">
+            <span class="standard-card-number" aria-hidden="true">03</span>
+            <span class="standard-card-kicker">03 · Devotion</span>
+            <h3 class="font-playfair font-bold text-xl text-white mt-2">Rich in Heart</h3>
             <p class="font-cormorant text-lg text-slate-200/90 mt-2 leading-relaxed">
               Grounded faith, steadfast loyalty, and showing up with honest warmth when it counts most.
             </p>
-          </div>
+          </article>
 
-          <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-5">
-            <span class="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-semibold">04 • Presence</span>
-            <h3 class="font-playfair font-bold text-xl text-white mt-1.5">Rich in Spirit</h3>
+          <article class="standard-card" style="--card-accent:#b8d8ef;--card-glow:rgba(120,174,215,.16)">
+            <span class="standard-card-number" aria-hidden="true">04</span>
+            <span class="standard-card-kicker">04 · Presence</span>
+            <h3 class="font-playfair font-bold text-xl text-white mt-2">Rich in Spirit</h3>
             <p class="font-cormorant text-lg text-slate-200/90 mt-2 leading-relaxed">
               Turning ordinary conversations and everyday moments into unforgettable memories.
             </p>
-          </div>
+          </article>
         </div>
       </div>
 
@@ -693,13 +778,32 @@
         >
           The Chapters That Define Her
         </h2>
+        <p class="chapter-intro">A little ambition, a little art, and the rituals that make every day feel like hers.</p>
       </div>
 
-      <!-- Bento Grid -->
+      <!-- The three illustrated chapters lead the story; details follow below. -->
+      <div class="story-art-trio chapter-story" id="chapterStoryGallery" role="region" tabindex="0" aria-label="Three chapters: creativity, movement, and quiet rituals">
+        <figure class="story-art-frame">
+          <img src="assets/frame-02.png" alt="Hrishika writes and sketches at a candlelit desk." width="1376" height="768" loading="lazy" decoding="async" />
+          <figcaption><span><span class="block text-[10px] uppercase tracking-[.2em] text-champagne/75 mb-1">01 · The creative spark</span>Where ideas turn into stories.</span></figcaption>
+        </figure>
+        <figure class="story-art-frame">
+          <img src="assets/frame-03.png" alt="Hrishika dances beneath the full moon, surrounded by silver stardust." width="1376" height="768" loading="lazy" decoding="async" />
+          <figcaption><span><span class="block text-[10px] uppercase tracking-[.2em] text-champagne/75 mb-1">02 · Movement &amp; grace</span>When the music takes over.</span></figcaption>
+        </figure>
+        <figure class="story-art-frame">
+          <img src="assets/frame-04.png" alt="Hrishika smiles over a steaming cup of coffee in a warmly lit café." width="1376" height="768" loading="lazy" decoding="async" />
+          <figcaption><span><span class="block text-[10px] uppercase tracking-[.2em] text-champagne/75 mb-1">03 · A quiet ritual</span>A warm pause, coffee, and a little inspiration.</span></figcaption>
+        </figure>
+      </div>
+      <div class="story-progress" aria-hidden="true"><span class="story-progress-label">Auto tour · <span id="storyProgressNumber">01</span> / 03</span><span class="story-progress-track"><span id="storyProgressFill" class="story-progress-fill"></span></span><span class="story-progress-label">Swipe to pause</span></div>
+
+      <div class="flex items-center gap-4 mt-12 mb-5" aria-hidden="true"><span class="h-px flex-1 bg-white/10"></span><span class="text-[10px] uppercase tracking-[.24em] text-slate-400">The little things that make her, her</span><span class="h-px flex-1 bg-white/10"></span></div>
+      <!-- Supporting details -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
         <!-- Bento Card 1: Music & Quiet Reset (Strictly Genre-Neutral) -->
-        <article class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <article class="chapter-support-card glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">01 • Soundscape</span>
@@ -732,7 +836,7 @@
         </article>
 
         <!-- Bento Card 2: Product Analyst & Earned Wins -->
-        <article class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <article class="chapter-support-card glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">02 • Career &amp; Grit</span>
@@ -751,7 +855,7 @@
         </article>
 
         <!-- Bento Card 3: Author, Shayari & Books -->
-        <article class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <article class="chapter-support-card glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">03 • Ink &amp; Pages</span>
@@ -770,7 +874,7 @@
         </article>
 
         <!-- Bento Card 4: Art-to-Dance Creative Progression (Interactive Toggle) -->
-        <article class="v2-only-block glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <article class="chapter-support-card v2-only-block glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">04 • Creative Spectrum</span>
@@ -805,7 +909,7 @@
         </article>
 
         <!-- Bento Card 5: Grounded Faith & Daily Grit -->
-        <article class="v2-only-block glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <article class="chapter-support-card v2-only-block glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">05 • Anchor &amp; Discipline</span>
@@ -824,7 +928,7 @@
         </article>
 
         <!-- Bento Card 6: Comfort Rituals (Filter Coffee, Chole Bhature & Dahi) -->
-        <article id="comfortRitualsCard" class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <article id="comfortRitualsCard" class="chapter-support-card glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-5">
               <span class="text-[10px] uppercase tracking-[0.22em] text-champagne">06 • Sacred Staples</span>
@@ -842,22 +946,6 @@
           </div>
         </article>
       </div>
-
-      <div class="story-art-trio mt-10" role="region" tabindex="0" aria-label="Creative and comfort ritual illustrations">
-        <figure class="story-art-frame">
-        <img src="assets/frame-02.png" alt="Hrishika writes and sketches at a candlelit desk." width="1376" height="768" loading="lazy" decoding="async" />
-        <figcaption>Where ideas turn into stories.</figcaption>
-      </figure>
-        <figure class="story-art-frame">
-        <img src="assets/frame-03.png" alt="Hrishika dances beneath the full moon, surrounded by silver stardust." width="1376" height="768" loading="lazy" decoding="async" />
-        <figcaption>When the music takes over.</figcaption>
-      </figure>
-        <figure class="story-art-frame">
-        <img src="assets/frame-04.png" alt="Hrishika smiles over a steaming cup of coffee in a warmly lit café." width="1376" height="768" loading="lazy" decoding="async" />
-        <figcaption>A warm pause, coffee, and a little inspiration.</figcaption>
-      </figure>
-      </div>
-      <p class="story-art-swipe-hint">Swipe to explore these scenes →</p>
 
     </section>
 
@@ -909,32 +997,49 @@
     </section>
 
     <section class="py-8 sm:py-12 px-4 sm:px-6 max-w-6xl mx-auto" aria-label="Midnight keepsake scenes">
-      <div class="story-art-pair" role="region" tabindex="0" aria-label="Swipe through four midnight keepsake scenes">
-        <figure class="story-art-frame">
-        <img src="assets/frame-06.png" alt="Hrishika closes her eyes in a denim jacket with a soft sherpa collar, surrounded by silver stardust." width="1376" height="768" loading="lazy" decoding="async" />
-        <figcaption>A quiet breath in the midnight breeze.</figcaption>
-      </figure>
-        <figure class="story-art-frame">
-        <img src="assets/frame-07.png" alt="Hrishika holds a warm glowing strand of fairy lights against the night sky." width="1376" height="768" loading="lazy" decoding="async" />
-        <figcaption>A little light to carry into the next chapter.</figcaption>
-      </figure>
-        <figure class="story-art-frame">
-        <img src="assets/frame-08.png" alt="Hrishika sits on the grass in a quiet moonlit park." width="1376" height="768" loading="lazy" decoding="async" />
-        <figcaption>A pause beneath the evening trees.</figcaption>
-      </figure>
-        <figure class="story-art-frame">
-        <img src="assets/frame-09.png" alt="Hrishika stands poised on a lantern-lit park walkway at night." width="1376" height="768" loading="lazy" decoding="async" />
-        <figcaption>The next chapter, taken one confident step at a time.</figcaption>
-      </figure>
+      <div class="story-art-showcase" id="midnightKeepsakeShowcase" role="region" aria-roledescription="carousel" aria-label="A slow slideshow of four midnight keepsake scenes">
+        <figure class="story-art-frame showcase-slide is-active" role="group" aria-roledescription="slide" aria-label="Scene 1 of 4" aria-hidden="false">
+          <img src="assets/frame-06.png" alt="Hrishika closes her eyes in a denim jacket with a soft sherpa collar, surrounded by silver stardust." width="1376" height="768" loading="lazy" decoding="async" />
+          <figcaption>A quiet breath in the midnight breeze.</figcaption>
+        </figure>
+        <figure class="story-art-frame showcase-slide" role="group" aria-roledescription="slide" aria-label="Scene 2 of 4" aria-hidden="true">
+          <img src="assets/frame-07.png" alt="Hrishika holds a warm glowing strand of fairy lights against the night sky." width="1376" height="768" loading="lazy" decoding="async" />
+          <figcaption>A little light to carry into the next chapter.</figcaption>
+        </figure>
+        <figure class="story-art-frame showcase-slide" role="group" aria-roledescription="slide" aria-label="Scene 3 of 4" aria-hidden="true">
+          <img src="assets/frame-08.png" alt="Hrishika sits on the grass in a quiet moonlit park." width="1376" height="768" loading="lazy" decoding="async" />
+          <figcaption>A pause beneath the evening trees.</figcaption>
+        </figure>
+        <figure class="story-art-frame showcase-slide" role="group" aria-roledescription="slide" aria-label="Scene 4 of 4" aria-hidden="true">
+          <img src="assets/frame-09.png" alt="Hrishika stands poised on a lantern-lit park walkway at night." width="1376" height="768" loading="lazy" decoding="async" />
+          <figcaption>The next chapter, taken one confident step at a time.</figcaption>
+        </figure>
       </div>
-      <p class="story-art-swipe-hint">Swipe to explore these scenes →</p>
+      <div class="story-showcase-controls" aria-label="Slideshow controls">
+        <button class="story-showcase-arrow" type="button" data-showcase-direction="previous" aria-label="Previous scene">‹</button>
+        <span class="story-showcase-counter" id="showcaseCounter" aria-live="off">Scene 01 / 04</span>
+        <button class="story-showcase-arrow" type="button" data-showcase-direction="next" aria-label="Next scene">›</button>
+      </div>
+      <div class="story-showcase-dots" role="group" aria-label="Choose a midnight scene">
+        <button class="story-showcase-dot" type="button" data-showcase-index="0" aria-label="Show scene 1" aria-pressed="true"></button>
+        <button class="story-showcase-dot" type="button" data-showcase-index="1" aria-label="Show scene 2" aria-pressed="false"></button>
+        <button class="story-showcase-dot" type="button" data-showcase-index="2" aria-label="Show scene 3" aria-pressed="false"></button>
+        <button class="story-showcase-dot" type="button" data-showcase-index="3" aria-label="Show scene 4" aria-pressed="false"></button>
+      </div>
+      <p class="story-showcase-hint">A slow changing scene · use the arrows to explore</p>
     </section>
 
     <!-- =====================================================================
          SECTION 6: 3-STEP MIDNIGHT CAKE FINALE RITUAL & CLOSING BLESSING
          ===================================================================== -->
     <section id="finaleRitualSection" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
-      <div>
+      <div class="ritual-sticky-heading" aria-hidden="true">
+        <div id="ritualStickyContent" class="ritual-sticky-content">
+          <span>Chapter 25 • The Midnight Ritual</span>
+          <strong>Make a Wish, Hrishirich</strong>
+        </div>
+      </div>
+      <div id="ritualIntro">
         <span class="text-[11px] uppercase tracking-[0.26em] text-champagne/90 font-medium">
           Chapter 25 • The Midnight Ritual
         </span>
@@ -959,7 +1064,7 @@
             class="hidden mb-3 px-4 py-2 rounded-full glass-panel border border-amber-300/45 inline-flex items-center gap-2 text-xs text-champagne font-medium"
           >
             <span class="animate-pulse">🔪</span>
-            <span>Swipe across the cake, scroll gently, or tap below to slice</span>
+            <span>Swipe across the cake or tap below to slice</span>
           </div>
 
           <!-- Tiered Birthday Cake SVG -->
@@ -1170,6 +1275,15 @@
           </p>
         </div>
 
+        <section id="chibiCelebrationPanel" class="py-5 sm:py-8 px-4 hidden" aria-label="Birthday cake celebration illustration" aria-hidden="true">
+          <span class="text-[10px] uppercase tracking-[.24em] text-amber-300 font-semibold">Wish made · Chapter 25</span>
+          <h3>Let the celebration begin, Hrishirich ✨</h3>
+          <figure class="story-art-frame">
+            <img src="assets/chibi-celebration.png" alt="Hrishika cheers beside a glowing birthday cake marked 25 as confetti and stars fill the night." width="1376" height="768" loading="lazy" decoding="async" />
+            <figcaption>She made her wish—and Chapter 25 is ready to shine.</figcaption>
+          </figure>
+        </section>
+
         <!-- STEP 1 CONTROLS: BLOW OUT CANDLES -->
         <div id="step1Controls" class="mt-6 flex flex-col items-center gap-3 w-full max-w-md">
           <div id="breathMeterBox" class="w-full glass-panel rounded-2xl px-4 py-3 flex flex-col items-center gap-1.5">
@@ -1248,14 +1362,6 @@
         </div>
       </div>
 
-      <section id="chibiCelebrationPanel" class="py-5 sm:py-8 px-4 hidden" aria-label="Birthday cake celebration illustration" aria-hidden="true">
-        <figure class="story-art-frame">
-        <img src="assets/chibi-celebration.png" alt="Hrishika cheers beside a glowing birthday cake marked 25 as confetti and stars fill the night." width="1376" height="768" loading="lazy" decoding="async" />
-        <figcaption>A birthday wish, a glowing candle, and a celebration beneath the moon.</figcaption>
-      </figure>
-      </section>
-
-
       <!-- CLOSING BLESSING CARD & EXACT SIGN-OFF QUOTE -->
       <div class="glass-panel rounded-3xl p-7 sm:p-11 mt-16 sm:mt-24 max-w-3xl mx-auto border border-white/20">
         <span class="text-[10px] uppercase tracking-[0.26em] text-champagne/80 font-medium">
@@ -1329,7 +1435,7 @@
         <div class="rounded-2xl bg-white/[0.04] border border-white/12 p-4">
           <span class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">01 • Effortless Multi-Modal Cake Slicing</span>
           <p class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed">
-            Replaced the narrow range slider with direct finger swipe / mouse drag across the cake (with locked touch-action so it never fights page scroll), scroll-assisted slicing, and a one-tap <strong>Slice the Cake</strong> button.
+            Replaced the narrow range slider with a cake-only swipe / mouse drag gesture and a one-tap <strong>Slice the Cake</strong> button; scrolling the page no longer triggers a cut.
           </p>
         </div>
 
@@ -1369,12 +1475,15 @@
         audioCtx: null,
         ambientPlaying: false,
         ambientTimer: null,
+        birthdaySongPlaying: false,
+        birthdaySongTimer: null,
+        birthdaySongGain: null,
+        birthdaySongGeneration: 0,
         dualityMode: 'morning', // 'morning' | 'evening'
         creativeTab: 'sketching', // 'sketching' | 'dancing'
         candlesBlown: false,
         cakeCut: false,
         cutProgress: 0, // 0..100 for multi-modal cake cutting
-        lastScrollY: window.scrollY,
         // Anti-Spam Sky Lantern Permutation Pool
         lastLanternTime: 0,
         activeLanternCount: 0,
@@ -1415,7 +1524,7 @@
         return appState.audioCtx;
       }
 
-      function playWarmCelestaNote(freq, duration = 2.2, volume = 0.055, startTimeOffset = 0) {
+      function playWarmCelestaNote(freq, duration = 2.2, volume = 0.055, startTimeOffset = 0, destination = null) {
         const ctx = ensureAudioContext();
         if (!ctx) return;
 
@@ -1445,7 +1554,7 @@
         oscOver.connect(overGain);
         overGain.connect(filter);
         filter.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(destination || ctx.destination);
 
         oscMain.start(now);
         oscOver.start(now);
@@ -1455,16 +1564,26 @@
 
       function updateMusicPillUI() {
         const dot = document.getElementById('topMusicDot');
+        const icon = document.getElementById('topMusicIcon');
         const text = document.getElementById('topMusicText');
         if (!dot || !text) return;
 
-        if (appState.ambientPlaying) {
+        const celebrationMode = appState.candlesBlown;
+        const playing = celebrationMode ? appState.birthdaySongPlaying : appState.ambientPlaying;
+        const button = document.getElementById('topMusicPill');
+        if (button) button.setAttribute('aria-pressed', String(playing));
+        if (icon) icon.textContent = playing ? 'Ⅱ' : '▶';
+        if (playing) {
           dot.className = 'w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_10px_#fbbf24] animate-pulse';
-          text.textContent = 'Ambient Melody: On';
+          text.textContent = celebrationMode ? 'Birthday Song: On' : 'Ambient Melody: On';
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-slate-400';
-          text.textContent = 'Ambient Melody: Off';
+          text.textContent = celebrationMode ? 'Birthday Song: Off' : 'Ambient Melody: Off';
         }
+        const cardButton = document.getElementById('cardMusicPlayBtn');
+        if (cardButton) cardButton.textContent = celebrationMode
+          ? (playing ? 'Pause Birthday Song ♫' : 'Play Birthday Song ♫')
+          : (playing ? 'Pause Ambient Melody ♫' : 'Play Ambient Melody ♫');
       }
 
       function startAmbientMelody() {
@@ -1505,6 +1624,16 @@
       }
 
       function toggleAmbientMelody() {
+        if (appState.candlesBlown) {
+          if (appState.birthdaySongPlaying) {
+            stopBirthdaySong();
+            showToast('Birthday song paused.');
+          } else {
+            playHappyBirthdayHrishikaSong();
+            showToast('Happy Birthday melody playing on repeat ♫');
+          }
+          return;
+        }
         if (appState.ambientPlaying) {
           stopAmbientMelody();
           showToast('Ambient Melody paused.');
@@ -1516,9 +1645,17 @@
 
       /* Full 4-Line Happy Birthday Melody with Repeated "Happy Birthday, dear Hrishika" */
       function playHappyBirthdayHrishikaSong() {
+        if (appState.birthdaySongPlaying) return;
         stopAmbientMelody();
         const ctx = ensureAudioContext();
         if (!ctx) return;
+
+        appState.birthdaySongGain = ctx.createGain();
+        appState.birthdaySongGain.gain.setValueAtTime(1, ctx.currentTime);
+        appState.birthdaySongGain.connect(ctx.destination);
+        appState.birthdaySongPlaying = true;
+        const generation = ++appState.birthdaySongGeneration;
+        updateMusicPillUI();
 
         const banner = document.getElementById('birthdaySongBanner');
         const lyricEl = document.getElementById('birthdayLyricText');
@@ -1559,14 +1696,34 @@
           { f: 349.23, t: 15.99, d: 1.75 }
         ];
 
-        songSequence.forEach((note) => {
-          playWarmCelestaNote(note.f, note.d + 0.45, 0.085, note.t);
-          if (note.lyric && lyricEl) {
-            setTimeout(() => {
-              lyricEl.textContent = note.lyric;
-            }, note.t * 1000);
-          }
-        });
+        const playPass = () => {
+          if (!appState.birthdaySongPlaying || generation !== appState.birthdaySongGeneration) return;
+          songSequence.forEach((note) => {
+            playWarmCelestaNote(note.f, note.d + 0.45, 0.085, note.t, appState.birthdaySongGain);
+            if (note.lyric && lyricEl) {
+              setTimeout(() => {
+                if (appState.birthdaySongPlaying && generation === appState.birthdaySongGeneration) lyricEl.textContent = note.lyric;
+              }, note.t * 1000);
+            }
+          });
+        };
+        playPass();
+        appState.birthdaySongTimer = setInterval(playPass, 19000);
+      }
+
+      function stopBirthdaySong() {
+        appState.birthdaySongPlaying = false;
+        clearInterval(appState.birthdaySongTimer);
+        appState.birthdaySongTimer = null;
+        appState.birthdaySongGeneration++;
+        if (appState.birthdaySongGain) {
+          const gainNode = appState.birthdaySongGain;
+          gainNode.gain.cancelScheduledValues(appState.audioCtx.currentTime);
+          gainNode.gain.setTargetAtTime(0, appState.audioCtx.currentTime, 0.06);
+          setTimeout(() => gainNode.disconnect(), 500);
+          appState.birthdaySongGain = null;
+        }
+        updateMusicPillUI();
       }
 
       /* =====================================================================
@@ -1577,7 +1734,11 @@
         const text = document.getElementById('topMicText');
         const breathLabel = document.getElementById('breathStatusLabel');
 
-        if (appState.micReady) {
+        if (appState.candlesBlown) {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+          if (text) text.textContent = 'Wish Made';
+          if (breathLabel) breathLabel.textContent = 'Your birthday wish is on its way';
+        } else if (appState.micReady) {
           if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse';
           if (text) text.textContent = 'Mic Live';
           if (breathLabel) breathLabel.textContent = 'Blow into your mic';
@@ -1589,6 +1750,7 @@
       }
 
       async function requestMicPermissionUpfront() {
+        if (appState.candlesBlown) return false;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           appState.micReady = false;
           updateMicStatusUI();
@@ -1631,7 +1793,7 @@
           const progressBar = document.getElementById('breathProgressBar');
           const pctLabel = document.getElementById('breathPctLabel');
 
-          let sustainedBlowFrames = 0;
+          let blowStartedAt = 0;
 
           const monitorLoop = () => {
             if (appState.candlesBlown || !appState.micReady) return;
@@ -1658,13 +1820,13 @@
             if (pctLabel) pctLabel.textContent = `${breathPct}%`;
 
             if (breathPct >= 42) {
-              sustainedBlowFrames++;
-              if (sustainedBlowFrames >= 4) {
+              if (!blowStartedAt) blowStartedAt = performance.now();
+              if (performance.now() - blowStartedAt >= 450) {
                 extinguishCandlesAndCelebrate();
                 return;
               }
             } else {
-              sustainedBlowFrames = Math.max(0, sustainedBlowFrames - 1);
+              blowStartedAt = 0;
             }
 
             requestAnimationFrame(monitorLoop);
@@ -1691,11 +1853,13 @@
           appState.micStream.getTracks().forEach((t) => t.stop());
           appState.micStream = null;
         }
+        appState.micReady = false;
+        updateMicStatusUI();
 
         playHappyBirthdayHrishikaSong();
         launchFireworksSalvo();
 
-        // Transition to Step 2: Enable swipe-across-cake & scroll-assisted slicing
+        // Transition to Step 2: keep the cake visible and enable an intentional cut gesture
         const cakeStage = document.getElementById('cakeStageContainer');
         cakeStage.classList.add('is-cutting-mode');
 
@@ -1704,7 +1868,7 @@
         document.getElementById('cakeSliceHintPill').classList.remove('hidden');
         document.getElementById('svgCakeKnife').setAttribute('opacity', '1');
         document.getElementById('ritualStepSubtitle').textContent =
-          'Step 2 of 3 — Swipe your finger across the cake, scroll gently, or tap below to slice.';
+          'Step 2 of 3 — The cake is ready. Swipe across it or tap below to make the first cut.';
 
         showToast('Happy Birthday, dear Hrishika! Swipe across the cake or tap to slice 🍰✨');
       }
@@ -1766,8 +1930,9 @@
           celebrationPanel.setAttribute('aria-hidden', 'false');
           const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           if (window.gsap && !prefersReducedMotion) {
-            gsap.fromTo(celebrationPanel, { autoAlpha: 0, y: 18, scale: 0.985 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: 'power2.out', clearProps: 'transform' });
+            gsap.fromTo(celebrationPanel, { autoAlpha: 0, y: 28, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.8, ease: 'power2.out', clearProps: 'transform' });
           }
+          setTimeout(() => celebrationPanel.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' }), prefersReducedMotion ? 0 : 1050);
         }
 
         const rect = cakeSvg.getBoundingClientRect();
@@ -1782,26 +1947,24 @@
         let isDragging = false;
         let dragStartX = 0;
         let dragStartY = 0;
+        const cakeSvg = document.getElementById('birthdayCakeSvg');
 
-        // (a) Direct Finger Swipe or Mouse Drag anywhere on the Cake Stage
+        // (a) Intentional horizontal finger swipe or mouse drag on the cake artwork
         cakeStage.addEventListener('pointerdown', (e) => {
-          if (!appState.candlesBlown || appState.cakeCut) return;
+          if (!appState.candlesBlown || appState.cakeCut || !cakeSvg || !cakeSvg.contains(e.target)) return;
           isDragging = true;
           dragStartX = e.clientX;
           dragStartY = e.clientY;
-          if (cakeStage.setPointerCapture) {
-            try { cakeStage.setPointerCapture(e.pointerId); } catch (_) {}
-          }
         });
 
         cakeStage.addEventListener('pointermove', (e) => {
           if (!isDragging || !appState.candlesBlown || appState.cakeCut) return;
           const dx = Math.abs(e.clientX - dragStartX);
           const dy = Math.abs(e.clientY - dragStartY);
-          const swipeDistance = Math.hypot(dx, dy);
+          if (dy > dx * 1.15) return;
           const rect = cakeStage.getBoundingClientRect();
           const thresholdDist = Math.max(75, rect.width * 0.24);
-          const pct = (swipeDistance / thresholdDist) * 100;
+          const pct = (dx / thresholdDist) * 100;
 
           if (Math.random() < 0.35) {
             spawnSparkleBurst(e.clientX, e.clientY, 5);
@@ -1812,30 +1975,12 @@
         const endSwipeGesture = () => {
           if (!isDragging) return;
           isDragging = false;
-          // Momentum completion: even a quick partial swipe completes the slice cleanly
-          if (appState.candlesBlown && !appState.cakeCut && appState.cutProgress >= 28) {
-            performCakeCut();
-          }
         };
 
         cakeStage.addEventListener('pointerup', endSwipeGesture);
         cakeStage.addEventListener('pointercancel', endSwipeGesture);
 
-        // (b) Scroll-Assisted Slicing while in Step 2
-        window.addEventListener('scroll', () => {
-          const currentY = window.scrollY;
-          const deltaY = currentY - appState.lastScrollY;
-          appState.lastScrollY = currentY;
-
-          if (!appState.candlesBlown || appState.cakeCut || deltaY <= 0) return;
-
-          const rect = cakeStage.getBoundingClientRect();
-          const inViewport = rect.top < window.innerHeight * 0.88 && rect.bottom > window.innerHeight * 0.12;
-          if (inViewport) {
-            const nextPct = appState.cutProgress + deltaY * 0.65;
-            updateKnifeVisualProgress(nextPct);
-          }
-        }, { passive: true });
+        // Page scrolling only navigates the ritual; it never cuts the cake.
       }
 
       /* =====================================================================
@@ -2187,6 +2332,8 @@
        * ===================================================================== */
       const sparks = [];
       let fwCtx = null;
+      let fireworksFrame = 0;
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function initFireworksCanvas() {
         const canvas = document.getElementById('fireworksCanvas');
@@ -2202,37 +2349,10 @@
         resize();
         window.addEventListener('resize', resize);
 
-        const tick = () => {
-          fwCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-          for (let i = sparks.length - 1; i >= 0; i--) {
-            const p = sparks[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.13;
-            p.vx *= 0.985;
-            p.alpha -= p.decay;
-
-            if (p.alpha <= 0) {
-              sparks.splice(i, 1);
-              continue;
-            }
-
-            fwCtx.save();
-            fwCtx.globalAlpha = Math.max(0, p.alpha);
-            fwCtx.fillStyle = p.color;
-            fwCtx.shadowColor = p.color;
-            fwCtx.shadowBlur = 10;
-            fwCtx.beginPath();
-            fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            fwCtx.fill();
-            fwCtx.restore();
-          }
-          requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
       }
 
       function spawnSparkleBurst(x, y, count = 85) {
+        if (prefersReducedMotion || !fwCtx) return;
         const colors = ['#ffffff', '#f5e6c8', '#fbbf24', '#fde047', '#cbd5e1'];
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
@@ -2248,6 +2368,22 @@
             color: colors[Math.floor(Math.random() * colors.length)]
           });
         }
+        if (!fireworksFrame) fireworksFrame = requestAnimationFrame(fireworksTick);
+      }
+
+      function fireworksTick() {
+        fireworksFrame = 0;
+        if (!fwCtx) return;
+        fwCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.x += p.vx; p.y += p.vy; p.vy += 0.13; p.vx *= 0.985; p.alpha -= p.decay;
+          if (p.alpha <= 0) { sparks.splice(i, 1); continue; }
+          fwCtx.save(); fwCtx.globalAlpha = Math.max(0, p.alpha); fwCtx.fillStyle = p.color;
+          fwCtx.shadowColor = p.color; fwCtx.shadowBlur = 10; fwCtx.beginPath();
+          fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fwCtx.fill(); fwCtx.restore();
+        }
+        if (sparks.length) fireworksFrame = requestAnimationFrame(fireworksTick);
       }
 
       function launchFireworksSalvo() {
@@ -2267,6 +2403,7 @@
         if (!canvas || !window.THREE) return;
 
         const isMobile = window.innerWidth < 768;
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const scene = new THREE.Scene();
 
         const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 200);
@@ -2362,7 +2499,7 @@
         scene.add(starPoints);
 
         // Frosted-White, Metallic-Obsidian & Matte-Black 3D Balloons
-        const balloonCount = isMobile ? 10 : 18;
+        const balloonCount = prefersReducedMotion ? 0 : (isMobile ? 6 : 10);
         const balloons = [];
         const bGeo = new THREE.SphereGeometry(0.68, 28, 28);
         bGeo.scale(0.92, 1.16, 0.92);
@@ -2401,34 +2538,207 @@
           camera.updateProjectionMatrix();
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
           renderer.setSize(window.innerWidth, window.innerHeight);
+          if (prefersReducedMotion) renderer.render(scene, camera);
         });
 
-        const loop = () => {
-          requestAnimationFrame(loop);
-          moonMesh.rotation.y += 0.0018;
-          starPoints.rotation.y += 0.00035;
+        const render = () => {
+          if (!prefersReducedMotion) {
+            moonMesh.rotation.y += 0.0007;
+            starPoints.rotation.y += 0.00012;
 
-          const scrollRatio = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
-          camera.position.x += (ptrX * 1.4 - camera.position.x) * 0.04;
-          camera.position.y += (ptrY * 1.1 - scrollRatio * 2.5 - camera.position.y) * 0.04;
-          camera.lookAt(0, -scrollRatio * 1.5, 0);
+            const scrollRatio = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+            camera.position.x += (ptrX * 1.4 - camera.position.x) * 0.04;
+            camera.position.y += (ptrY * 1.1 - scrollRatio * 2.5 - camera.position.y) * 0.04;
+            camera.lookAt(0, -scrollRatio * 1.5, 0);
 
-          balloons.forEach((b) => {
-            b.mesh.position.y += b.speedY;
-            b.phase += 0.012;
-            b.mesh.position.x += Math.sin(b.phase) * 0.008;
-            if (b.mesh.position.y > 16) b.mesh.position.y = -16;
-          });
+            balloons.forEach((b) => {
+              b.mesh.position.y += b.speedY;
+              b.phase += 0.012;
+              b.mesh.position.x += Math.sin(b.phase) * 0.008;
+              if (b.mesh.position.y > 16) b.mesh.position.y = -16;
+            });
+          }
 
           renderer.render(scene, camera);
         };
-        loop();
+        if (prefersReducedMotion) render();
+        else {
+          let frame = 0;
+          const loop = () => {
+            if (document.hidden) { frame = 0; return; }
+            render();
+            frame = requestAnimationFrame(loop);
+          };
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !frame) frame = requestAnimationFrame(loop);
+          });
+          frame = requestAnimationFrame(loop);
+        }
       }
 
       /* =====================================================================
        * 11. EVENT BINDINGS & BOOTSTRAP
        * ===================================================================== */
       function bindAllEvents() {
+        const ritualSection = document.getElementById('finaleRitualSection');
+        const ritualIntro = document.getElementById('ritualIntro');
+        if (ritualSection && ritualIntro) {
+          new IntersectionObserver(([entry]) => {
+            ritualSection.classList.toggle('ritual-heading-away', entry.boundingClientRect.bottom < 84);
+          }, { threshold: 0 }).observe(ritualIntro);
+        }
+        const storyGallery = document.getElementById('chapterStoryGallery');
+        if (storyGallery) {
+          const storyCards = Array.from(storyGallery.querySelectorAll('.story-art-frame'));
+          const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          let autoAdvanceTimer = null;
+          let resumeTimer = null;
+          let galleryInView = false;
+          let pointerIsDown = false;
+          let pointerIsOver = false;
+          let galleryHasFocus = false;
+          const autoTourAllowed = () => !prefersReducedMotion && window.innerWidth < 720;
+          const clearAutoAdvance = () => {
+            clearTimeout(autoAdvanceTimer);
+            autoAdvanceTimer = null;
+          };
+          const scheduleAutoAdvance = (delay = 6500) => {
+            clearAutoAdvance();
+            if (!autoTourAllowed() || !galleryInView || pointerIsDown || pointerIsOver || galleryHasFocus || document.hidden) return;
+            autoAdvanceTimer = setTimeout(() => {
+              const galleryCenter = storyGallery.getBoundingClientRect().left + storyGallery.clientWidth / 2;
+              let activeIndex = 0;
+              storyCards.forEach((card, index) => {
+                const rect = card.getBoundingClientRect();
+                if (Math.abs(rect.left + rect.width / 2 - galleryCenter) < Math.abs(storyCards[activeIndex].getBoundingClientRect().left + storyCards[activeIndex].offsetWidth / 2 - galleryCenter)) activeIndex = index;
+              });
+              const nextIndex = (activeIndex + 1) % storyCards.length;
+              if (nextIndex === 0) {
+                storyGallery.scrollTo({ left: 0, behavior: 'smooth' });
+              } else {
+                const galleryLeft = storyGallery.getBoundingClientRect().left;
+                const cardLeft = storyCards[nextIndex].getBoundingClientRect().left;
+                storyGallery.scrollTo({ left: storyGallery.scrollLeft + cardLeft - galleryLeft, behavior: 'smooth' });
+              }
+              scheduleAutoAdvance(7000);
+            }, delay);
+          };
+          const updateStoryProgress = () => {
+            if (window.innerWidth >= 720) return;
+            const center = storyGallery.scrollLeft + storyGallery.clientWidth / 2;
+            let activeIndex = 0;
+            let closestDistance = Infinity;
+            storyCards.forEach((card, index) => {
+              const cardCenter = card.getBoundingClientRect().left - storyGallery.getBoundingClientRect().left + storyGallery.scrollLeft + card.offsetWidth / 2;
+              const distance = Math.abs(cardCenter - center);
+              if (distance < closestDistance) { closestDistance = distance; activeIndex = index; }
+            });
+            const fill = document.getElementById('storyProgressFill');
+            const number = document.getElementById('storyProgressNumber');
+            if (fill) fill.style.width = `${((activeIndex + 1) / storyCards.length) * 100}%`;
+            if (number) number.textContent = String(activeIndex + 1).padStart(2, '0');
+          };
+          storyGallery.addEventListener('scroll', updateStoryProgress, { passive: true });
+          storyGallery.addEventListener('pointerdown', () => { pointerIsDown = true; clearAutoAdvance(); clearTimeout(resumeTimer); }, { passive: true });
+          storyGallery.addEventListener('pointerup', () => {
+            pointerIsDown = false;
+            clearTimeout(resumeTimer);
+            resumeTimer = setTimeout(() => scheduleAutoAdvance(), 8500);
+          }, { passive: true });
+          storyGallery.addEventListener('pointercancel', () => { pointerIsDown = false; scheduleAutoAdvance(8500); }, { passive: true });
+          storyGallery.addEventListener('mouseenter', () => { pointerIsOver = true; clearAutoAdvance(); });
+          storyGallery.addEventListener('mouseleave', () => { pointerIsOver = false; scheduleAutoAdvance(); });
+          storyGallery.addEventListener('focusin', () => { galleryHasFocus = true; clearAutoAdvance(); });
+          storyGallery.addEventListener('focusout', (event) => {
+            if (!storyGallery.contains(event.relatedTarget)) {
+              galleryHasFocus = false;
+              scheduleAutoAdvance(8500);
+            }
+          });
+          const galleryVisibility = new IntersectionObserver((entries) => {
+            galleryInView = entries[0].isIntersecting;
+            if (galleryInView) scheduleAutoAdvance();
+            else clearAutoAdvance();
+          }, { threshold: 0.12 });
+          galleryVisibility.observe(storyGallery);
+          document.addEventListener('visibilitychange', () => {
+            if (document.hidden) clearAutoAdvance();
+            else scheduleAutoAdvance();
+          });
+          window.addEventListener('resize', () => {
+            updateStoryProgress();
+            scheduleAutoAdvance();
+          });
+          updateStoryProgress();
+          if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.from(storyCards, {
+              autoAlpha: 0, y: 14, duration: 0.55, stagger: 0.08, ease: 'power2.out',
+              scrollTrigger: { trigger: storyGallery, start: 'top 84%', once: true }
+            });
+          }
+        }
+        const showcase = document.getElementById('midnightKeepsakeShowcase');
+        if (showcase) {
+          const showCaseSection = showcase.closest('section');
+          const slides = Array.from(showcase.querySelectorAll('.showcase-slide'));
+          const dots = Array.from(showCaseSection.querySelectorAll('.story-showcase-dot'));
+          const counter = document.getElementById('showcaseCounter');
+          let activeSlide = 0;
+          let showcaseVisible = false;
+          let showcasePaused = false;
+          let showcaseTimer = null;
+          const setShowcaseSlide = (index) => {
+            activeSlide = (index + slides.length) % slides.length;
+            slides.forEach((slide, slideIndex) => {
+              const active = slideIndex === activeSlide;
+              slide.classList.toggle('is-active', active);
+              slide.setAttribute('aria-hidden', String(!active));
+            });
+            dots.forEach((dot, dotIndex) => dot.setAttribute('aria-pressed', String(dotIndex === activeSlide)));
+            if (counter) counter.textContent = `Scene ${String(activeSlide + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+          };
+          const clearShowcaseTimer = () => { clearTimeout(showcaseTimer); showcaseTimer = null; };
+          const scheduleShowcase = (delay = 6800) => {
+            clearShowcaseTimer();
+            if (prefersReducedMotion || !showcaseVisible || showcasePaused || document.hidden) return;
+            showcaseTimer = setTimeout(() => {
+              setShowcaseSlide(activeSlide + 1);
+              scheduleShowcase(6800);
+            }, delay);
+          };
+          showCaseSection.querySelectorAll('[data-showcase-direction]').forEach((button) => {
+            button.addEventListener('click', () => {
+              setShowcaseSlide(activeSlide + (button.dataset.showcaseDirection === 'next' ? 1 : -1));
+              scheduleShowcase(9000);
+            });
+          });
+          dots.forEach((dot) => dot.addEventListener('click', () => {
+            setShowcaseSlide(Number(dot.dataset.showcaseIndex));
+            scheduleShowcase(9000);
+          }));
+          showCaseSection.addEventListener('mouseenter', () => { showcasePaused = true; clearShowcaseTimer(); });
+          showCaseSection.addEventListener('mouseleave', () => { showcasePaused = false; scheduleShowcase(); });
+          showCaseSection.addEventListener('focusin', () => { showcasePaused = true; clearShowcaseTimer(); });
+          showCaseSection.addEventListener('focusout', (event) => {
+            if (!showCaseSection.contains(event.relatedTarget)) { showcasePaused = false; scheduleShowcase(9000); }
+          });
+          new IntersectionObserver((entries) => {
+            showcaseVisible = entries[0].isIntersecting;
+            if (showcaseVisible) scheduleShowcase();
+            else clearShowcaseTimer();
+          }, { threshold: 0.15 }).observe(showcase);
+          document.addEventListener('visibilitychange', () => document.hidden ? clearShowcaseTimer() : scheduleShowcase());
+          setShowcaseSlide(0);
+        }
+        const standardCards = Array.from(document.querySelectorAll('.standard-card'));
+        if (standardCards.length && window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.from(standardCards, {
+            autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.09, ease: 'power2.out',
+            scrollTrigger: { trigger: '#hrishirichStandardCards', start: 'top 84%', once: true }
+          });
+        }
         const welcomeModal = document.getElementById('welcomeGateModal');
         const enterMicBtn = document.getElementById('enterWithMicBtn');
         const enterNoMicBtn = document.getElementById('enterWithoutMicBtn');
@@ -2496,7 +2806,9 @@
 
         // Top Bar Controls
         document.getElementById('topMicPill').addEventListener('click', async () => {
-          if (appState.micReady) {
+          if (appState.candlesBlown) {
+            showToast('Your birthday wish is already on its way ✨');
+          } else if (appState.micReady) {
             showToast('Microphone is live and listening for your candle wish!');
           } else {
             const ok = await requestMicPermissionUpfront();
