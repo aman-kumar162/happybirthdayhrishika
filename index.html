@@ -100,6 +100,7 @@
     .story-showcase-hint { margin:.65rem 0 0; color:rgba(226,232,240,.55); font:500 .68rem/1.4 'Plus Jakarta Sans',system-ui,sans-serif; letter-spacing:.08em; text-align:center; }
     #chibiCelebrationPanel .story-art-frame { width:min(100%, 58rem); margin:0 auto; border-color:rgba(245,230,200,.58); box-shadow:0 24px 58px rgba(0,0,0,.42),0 0 42px rgba(245,190,105,.16); }
     #chibiCelebrationPanel h3 { margin:.45rem auto 1rem; color:#fff; font:600 clamp(1.3rem,2.7vw,1.8rem)/1.3 'Playfair Display',Georgia,serif; }
+    #chibiCelebrationPanel { scroll-margin-top:8.5rem; }
     #step3Controls { scroll-margin-top:8.5rem; }
     .ritual-sticky-heading { position:sticky; top:4.35rem; z-index:25; height:0; width:min(100%,30rem); margin:0 auto; pointer-events:none; }
     .ritual-sticky-content { position:absolute; top:.65rem; left:50%; width:max-content; max-width:calc(100vw - 2rem); transform:translate(-50%,-.5rem); opacity:0; visibility:hidden; padding:.55rem 1rem; border:1px solid rgba(245,230,200,.32); border-radius:999px; background:rgba(5,7,13,.9); box-shadow:0 10px 30px rgba(0,0,0,.38); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:opacity .25s ease, transform .25s ease, visibility .25s; text-align:center; }
@@ -529,7 +530,7 @@
       </figure>
 
       <p class="font-cormorant italic text-xl sm:text-2xl text-slate-200/90 mt-3 leading-relaxed">
-        Set up your candle wish now. The birthday melody begins when you blow out the candles at the Midnight Ritual.
+        Ambient melody plays while you explore. The Happy Birthday song begins when you blow out the candles at the Midnight Ritual.
       </p>
 
       <div class="mt-7 flex flex-col gap-3">
@@ -538,7 +539,7 @@
           type="button"
           class="min-h-[52px] w-full px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#f5e6c8] via-white to-[#f5e6c8] text-[#05070d] hover:brightness-105 active:scale-[0.99] font-semibold text-sm tracking-wide shadow-[0_0_32px_rgba(245,230,200,0.35)] transition-all cursor-pointer"
         >
-          Enter with Mic ✨
+          Enter with Mic &amp; Ambient Melody ✨
         </button>
 
         <button
@@ -1300,6 +1301,15 @@
           </button>
         </div>
 
+        <section id="chibiCelebrationPanel" class="py-5 sm:py-8 px-4 hidden" aria-label="Birthday cake celebration illustration" aria-hidden="true">
+          <span class="text-[10px] uppercase tracking-[.24em] text-amber-300 font-semibold">Wish made · Chapter 25</span>
+          <h3>Let the celebration begin, Hrishirich ✨</h3>
+          <figure class="story-art-frame">
+            <img src="assets/chibi-celebration.png" alt="Hrishika cheers beside a glowing birthday cake marked 25 as confetti and stars fill the night." width="1376" height="768" loading="lazy" decoding="async" />
+            <figcaption>She made her wish—and Chapter 25 is ready to shine.</figcaption>
+          </figure>
+        </section>
+
         <!-- STEP 3 CONTROLS: ANTI-SPAM MULTI-POSITION WISH LANTERNS -->
         <div id="step3Controls" class="hidden mt-8 w-full max-w-lg glass-panel rounded-3xl p-6 text-center border border-amber-300/30">
           <span class="text-[10px] uppercase tracking-[0.24em] text-amber-300 font-semibold">
@@ -1308,6 +1318,10 @@
           <h3 class="font-playfair font-bold text-xl sm:text-2xl text-white mt-1">
             Send Your Chapter 25 Wishes to the Full Moon
           </h3>
+          <figure class="chibi-pose-card wish-pose mx-auto" aria-label="Final wish lantern moment">
+            <img src="assets/chibi-pose-08-lantern.png" alt="Chibi Hrishika releases a glowing wish lantern beside a candle." width="290" height="340" loading="lazy" decoding="async" />
+            <figcaption>A glowing wish for the year ahead.</figcaption>
+          </figure>
           <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
             <button type="button" data-wish-chip="Publish My Book" class="wish-chip-btn min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white hover:text-[#05070d] border border-white/20 text-xs text-white transition-all cursor-pointer">
               Publish My Book
@@ -1337,19 +1351,6 @@
           </button>
         </div>
 
-        <section id="chibiCelebrationPanel" class="py-5 sm:py-8 px-4 hidden" aria-label="Birthday cake celebration illustration" aria-hidden="true">
-          <span class="text-[10px] uppercase tracking-[.24em] text-amber-300 font-semibold">Wish made · Chapter 25</span>
-          <h3>Let the celebration begin, Hrishirich ✨</h3>
-          <figure class="story-art-frame">
-            <img src="assets/chibi-celebration.png" alt="Hrishika cheers beside a glowing birthday cake marked 25 as confetti and stars fill the night." width="1376" height="768" loading="lazy" decoding="async" />
-            <figcaption>She made her wish—and Chapter 25 is ready to shine.</figcaption>
-          </figure>
-        </section>
-
-        <figure class="chibi-pose-card wish-pose" aria-label="Final wish lantern moment">
-          <img src="assets/chibi-pose-08-lantern.png" alt="Chibi Hrishika releases a glowing wish lantern beside a candle." width="290" height="340" loading="lazy" decoding="async" />
-          <figcaption>A glowing wish for the year ahead.</figcaption>
-        </figure>
       </div>
 
       <!-- CLOSING BLESSING CARD & EXACT SIGN-OFF QUOTE -->
@@ -1462,6 +1463,7 @@
         version: 'v2', // 'v2' (Current) | 'v1' (Previous)
         micStream: null,
         micReady: false,
+        micListening: false,
         audioCtx: null,
         ambientPlaying: false,
         ambientTimer: null,
@@ -1728,10 +1730,14 @@
           if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-400';
           if (text) text.textContent = 'Wish Made';
           if (breathLabel) breathLabel.textContent = 'Your birthday wish is on its way';
-        } else if (appState.micReady) {
+        } else if (appState.micReady && appState.micListening) {
           if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse';
           if (text) text.textContent = 'Mic Live';
           if (breathLabel) breathLabel.textContent = 'Blow into your mic';
+        } else if (appState.micReady) {
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky-400';
+          if (text) text.textContent = 'Mic Ready';
+          if (breathLabel) breathLabel.textContent = 'Listening starts at the Midnight Ritual';
         } else {
           if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-400';
           if (text) text.textContent = 'Tap Mode';
@@ -1743,6 +1749,7 @@
         if (appState.candlesBlown) return false;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           appState.micReady = false;
+          appState.micListening = false;
           updateMicStatusUI();
           return false;
         }
@@ -1756,11 +1763,13 @@
           });
           appState.micStream = stream;
           appState.micReady = true;
+          appState.micListening = false;
           updateMicStatusUI();
           startMicBreathDetector();
           return true;
         } catch (_) {
           appState.micReady = false;
+          appState.micListening = false;
           updateMicStatusUI();
           return false;
         }
@@ -1788,6 +1797,23 @@
           const monitorLoop = () => {
             if (appState.candlesBlown || !appState.micReady) return;
 
+            const step1Controls = document.getElementById('step1Controls');
+            const step1Rect = step1Controls && step1Controls.getBoundingClientRect();
+            const step1Visible = step1Rect && step1Rect.top < window.innerHeight * 0.92 && step1Rect.bottom > 0;
+            if (document.hidden || !step1Visible) {
+              blowStartedAt = 0;
+              if (appState.micListening) {
+                appState.micListening = false;
+                updateMicStatusUI();
+              }
+              setTimeout(monitorLoop, 200);
+              return;
+            }
+            if (!appState.micListening) {
+              appState.micListening = true;
+              updateMicStatusUI();
+            }
+
             analyser.getByteTimeDomainData(timeData);
             analyser.getByteFrequencyData(freqData);
 
@@ -1809,7 +1835,7 @@
             if (progressBar) progressBar.style.width = `${breathPct}%`;
             if (pctLabel) pctLabel.textContent = `${breathPct}%`;
 
-            if (breathPct >= 42) {
+            if (breathPct >= 56 && rms >= 0.14 && lowFreqAvg >= 18) {
               if (!blowStartedAt) blowStartedAt = performance.now();
               if (performance.now() - blowStartedAt >= 450) {
                 extinguishCandlesAndCelebrate();
@@ -1844,6 +1870,7 @@
           appState.micStream = null;
         }
         appState.micReady = false;
+        appState.micListening = false;
         updateMicStatusUI();
 
         playHappyBirthdayHrishikaSong();
@@ -1923,7 +1950,7 @@
           }
         }
         const nextStep = document.getElementById('step3Controls');
-        setTimeout(() => nextStep.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' }), prefersReducedMotion ? 0 : 1050);
+        setTimeout(() => celebrationPanel.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' }), prefersReducedMotion ? 0 : 1050);
 
         const rect = cakeSvg.getBoundingClientRect();
         spawnSparkleBurst(rect.left + rect.width * 0.65, rect.top + rect.height * 0.55, 100);
@@ -2203,7 +2230,7 @@
           saintLabel: 'Her Brain • Saint Mode',
           saintText: 'Clean eating, high protein, stay slim and fit.',
           unfilteredLabel: 'Her Soul • Unfiltered Mode',
-          unfilteredText: 'One whiff of Chole Bhature—or even a simple, normal-temperature Gulab Jamun—and the diet plan goes on temporary leave.'
+          unfilteredText: 'One whiff of Chole Bhature or her favourite comfort food—and the diet plan goes on temporary leave.'
         },
         {
           title: 'The Dahi Supremacy',
@@ -2215,9 +2242,9 @@
         {
           title: 'The Mood-Based Artist',
           saintLabel: 'Creative Soul • Saint Mode',
-          saintText: 'A soulful singing session, a dance, a deep poem, or a modern sketch—every mood has its own art.',
+          saintText: 'A soulful music session, a dance, a deep poem, or a modern sketch—every mood has its own art.',
           unfilteredLabel: 'Afternoon Forecast • Unfiltered Mode',
-          unfilteredText: 'May randomly break into a soulful singing session, choreograph a dance, write a deep poem, or start a modern sketch—all in the same afternoon.'
+          unfilteredText: 'May randomly break into a soulful song, write a deep poem, or start a modern sketch—all in the name of creativity.'
         },
       ];
 
@@ -2309,8 +2336,8 @@
           comfortFooter.textContent = 'Filter Coffee • Chole Bhature • Dahi';
         } else {
           comfortBody.innerHTML =
-            'One plate of <span class="text-champagne font-semibold">Chole Bhature</span> or <span class="text-champagne font-semibold">Gulab Jamun</span> and the diet takes a holiday—while <span class="text-champagne font-semibold">Dahi</span> fixes almost everything.';
-          comfortFooter.textContent = 'Chole Bhature • Gulab Jamun • Dahi';
+            'One plate of <span class="text-champagne font-semibold">Chole Bhature</span> or <span class="text-champagne font-semibold">favourite dish</span> and the diet takes a holiday—while <span class="text-champagne font-semibold">Dahi</span> fixes almost everything.';
+          comfortFooter.textContent = 'Chole Bhature • Dahi';
         }
 
         renderAcrosticDeck();
@@ -2733,24 +2760,31 @@
         const enterMicBtn = document.getElementById('enterWithMicBtn');
         const enterNoMicBtn = document.getElementById('enterWithoutMicBtn');
 
-        // Set up audio silently; the birthday melody starts with the candle moment.
+        // Start the ambient melody from the user's entry gesture. The birthday song
+        // remains tied to the candle blow at the Midnight Ritual.
         enterMicBtn.addEventListener('click', async () => {
-          ensureAudioContext();
+          const ambientStarted = startAmbientMelody();
           welcomeModal.classList.add('hidden');
           const micPermission = requestMicPermissionUpfront();
           const granted = await micPermission;
-          showToast(granted
-            ? 'Mic Live. The birthday song begins at the Midnight Ritual ✨'
-            : 'Tap Mode ready. The birthday song begins at the Midnight Ritual ✨');
+          if (!ambientStarted) {
+            showToast('Audio is unavailable here. The candle wish is ready in Tap Mode.');
+          } else if (granted) {
+            showToast('Mic Live & ambient melody on. The birthday song begins at the Midnight Ritual ✨');
+          } else {
+            showToast('Tap Mode & ambient melody on. The birthday song begins at the Midnight Ritual ✨');
+          }
         });
 
         // Welcome Modal: Enter in Tap Mode
         enterNoMicBtn.addEventListener('click', () => {
-          ensureAudioContext();
+          const ambientStarted = startAmbientMelody();
           appState.micReady = false;
           updateMicStatusUI();
           welcomeModal.classList.add('hidden');
-          showToast('Tap Mode ready. The birthday song begins at the Midnight Ritual ✨');
+          showToast(ambientStarted
+            ? 'Tap Mode & ambient melody on. The birthday song begins at the Midnight Ritual ✨'
+            : 'Tap Mode ready. Audio is unavailable; the birthday song begins at the Midnight Ritual.');
         });
 
         // Version Switcher & Changelog Modal
@@ -2792,10 +2826,12 @@
           if (appState.candlesBlown) {
             showToast('Your birthday wish is already on its way ✨');
           } else if (appState.micReady) {
-            showToast('Microphone is live and listening for your candle wish!');
+            showToast(appState.micListening
+              ? 'Microphone is listening for your candle wish!'
+              : 'Mic ready. Listening begins when Step 1 reaches the screen.');
           } else {
             const ok = await requestMicPermissionUpfront();
-            showToast(ok ? 'Mic Live!' : 'Using Tap Mode for candles.');
+            showToast(ok ? 'Mic ready. Listening begins when Step 1 reaches the screen.' : 'Using Tap Mode for candles.');
           }
         });
 
