@@ -53,7 +53,11 @@ async function databaseRequest(url, key, accessToken, path, options = {}) {
     signal: AbortSignal.timeout(7000),
     headers: supabaseHeaders(key, accessToken, options.headers),
   });
-  if (!response.ok) throw new Error(`Database request failed (${response.status})`);
+  if (!response.ok) {
+    const error = new Error('Database request failed');
+    error.status = response.status;
+    throw error;
+  }
   if (response.status === 204) return null;
   const text = await response.text();
   return text ? JSON.parse(text) : null;
@@ -92,7 +96,11 @@ async function generateText(apiKey, prompt) {
       }),
     },
   );
-  if (!response.ok) throw new Error('Thought service unavailable');
+  if (!response.ok) {
+    const error = new Error('Thought service unavailable');
+    error.status = response.status;
+    throw error;
+  }
   const payload = await response.json();
   const text = (payload.steps || []).filter((step) => step.type === 'model_output')
     .flatMap((step) => step.content || [])
@@ -121,11 +129,15 @@ function makePrompt({ action, date, focus, record, note, priorThoughts }) {
   return `Respond to Hrishirich's new note like a close, thoughtful friend: validate or gently reframe the specific thing she shared, then offer one warm reflection. Date: ${date}. Focus: ${FOCUS[focus]}. Today's saved thought: ${record.daily_thought}. Conversation so far:\n${thread}\nHer new note: ${note}\nUse 1–2 natural sentences. Don't repeat today's saved thought or give generic advice.`;
 }
 
-async function createTodayRecord({ url, key, accessToken, userId, geminiKey, date, focus }) {
+async function createTodayRecord({ url, key, accessToken, userId, geminiKey, date, focus, onStage }) {
+  onStage('read_today_record');
   const existing = await getTodayRecord(url, key, accessToken, userId, date);
   if (existing) return existing;
+  onStage('read_recent_thoughts');
   const recent = await getRecentThoughts(url, key, accessToken, userId, date);
+  onStage('generate_daily_thought');
   const thought = await generateText(geminiKey, makePrompt({ action: 'start', date, focus, record: null, priorThoughts: recent }));
+  onStage('insert_daily_thought');
   const params = new URLSearchParams({ on_conflict: 'user_id,reflection_date' });
   await databaseRequest(url, key, accessToken, `daily_reflections?${params}`, {
     method: 'POST',
@@ -139,6 +151,7 @@ async function createTodayRecord({ url, key, accessToken, userId, geminiKey, dat
       interaction_count: 0,
     }),
   });
+  onStage('read_saved_thought');
   const saved = await getTodayRecord(url, key, accessToken, userId, date);
   if (!saved) throw new Error('Could not save today’s reflection');
   return saved;
@@ -176,11 +189,16 @@ module.exports = async function dailyThought(req, res) {
   }
   if (!geminiKey) return res.status(503).json({ error: 'The reflection writer is not configured yet.' });
 
+  let stage = 'authenticate';
   try {
     const user = await authenticateAnonymousUser(supabaseUrl, supabaseKey, accessToken);
     if (!user) return res.status(401).json({ error: 'Your daily reflection session has expired. Reload the page to continue.' });
     const userId = user.id;
-    let record = await createTodayRecord({ url: supabaseUrl, key: supabaseKey, accessToken, userId, geminiKey, date, focus });
+    stage = 'load_or_create_today';
+    let record = await createTodayRecord({
+      url: supabaseUrl, key: supabaseKey, accessToken, userId, geminiKey, date, focus,
+      onStage: (nextStage) => { stage = nextStage; },
+    });
     if (action === 'start') {
       res.setHeader('Cache-Control', 'private, no-store');
       return res.status(200).json({ date, focus: record.focus, thought: record.daily_thought, messages: record.messages, stored: true });
@@ -189,17 +207,21 @@ module.exports = async function dailyThought(req, res) {
     if (record.interaction_count >= MAX_DAILY_INTERACTIONS) {
       return res.status(429).json({ error: 'That is enough reflections for today. Come back tomorrow to continue.' });
     }
+    stage = 'load_recent_thoughts';
     const priorThoughts = await getRecentThoughts(supabaseUrl, supabaseKey, accessToken, userId, date);
     const nextMessages = [...(Array.isArray(record.messages) ? record.messages : [])];
     if (action === 'reflect' || (action === 'rewrite' && note)) nextMessages.push({ role: 'user', content: note });
 
+    stage = 'generate_reply';
     let answer = await generateText(geminiKey, makePrompt({ action, date, focus, record, note, priorThoughts }));
     if (action === 'rewrite' && answer.toLowerCase().replace(/[^a-z0-9]/g, '')
       === record.daily_thought.toLowerCase().replace(/[^a-z0-9]/g, '')) {
+      stage = 'regenerate_reply';
       answer = await generateText(geminiKey, `${makePrompt({ action, date, focus, record, note, priorThoughts })}\nThe last result was effectively identical; find a noticeably different phrase.`);
     }
     nextMessages.push({ role: 'assistant', content: answer });
     const thought = action === 'rewrite' ? answer : record.daily_thought;
+    stage = 'save_reflection';
     await databaseRequest(supabaseUrl, supabaseKey, accessToken, `daily_reflections?id=eq.${record.id}&user_id=eq.${userId}`, {
       method: 'PATCH',
       headers: { Prefer: 'return=minimal' },
@@ -213,7 +235,15 @@ module.exports = async function dailyThought(req, res) {
     });
     res.setHeader('Cache-Control', 'private, no-store');
     return res.status(200).json({ date, focus, thought, messages: nextMessages, stored: true });
-  } catch (_) {
+  } catch (error) {
+    // Keep personal notes, prompts, provider response bodies, and credentials out of logs.
+    console.error('[daily-thought] request failed', {
+      stage,
+      upstreamStatus: Number.isInteger(error?.status) ? error.status : undefined,
+      errorName: typeof error?.name === 'string' ? error.name : 'Error',
+    });
     return res.status(502).json({ error: 'The reflection could not be saved just now.' });
   }
 };
+
+module.exports.config = { maxDuration: 60 };
