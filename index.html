@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>December 13 • Chapter 25 — Happy Birthday, Hrishika</title>
+  <title>The Next Chapter • A Keepsake for Hrishirich</title>
+
+  <!-- Private page-view tracking for Vercel Analytics; nothing is shown in the UI. -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -448,9 +454,291 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #05070d; }
     ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 9999px; }
+
+    /* The next-chapter landing view lives in this file, so Vercel needs no
+       second HTML page. Its styles are scoped to avoid changing the keepsake. */
+    .next-chapter-view { position:relative; z-index:10; min-height:100svh; color:#f8fafc; }
+    .next-chapter-view[hidden], #birthdayKeepsakeExperience[hidden] { display:none !important; }
+    .next-chapter-view::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background-image:radial-gradient(1px 1px at 8% 17%,rgba(255,255,255,.8) 80%,transparent),radial-gradient(1px 1px at 33% 77%,rgba(220,230,255,.55) 80%,transparent),radial-gradient(1.5px 1.5px at 72% 24%,rgba(255,255,255,.58) 80%,transparent),radial-gradient(1px 1px at 91% 68%,rgba(245,230,200,.58) 80%,transparent),radial-gradient(ellipse at 18% 38%,rgba(30,48,77,.34),transparent 34rem),linear-gradient(115deg,rgba(5,7,13,.22),rgba(5,7,13,.03) 58%,rgba(5,7,13,.35)); background-size:390px 340px,480px 390px,510px 410px,430px 370px,auto,auto; }
+    .nc-shell { width:min(100% - 2rem,74rem); margin:0 auto; padding:clamp(1.2rem,4vw,2.5rem) 0 4rem; }
+    .nc-topline { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .nc-mark { display:inline-flex; align-items:center; gap:.65rem; color:rgba(245,230,200,.85); font-size:.68rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    .nc-mark::before { content:""; width:.48rem; height:.48rem; border-radius:50%; background:#f5e6c8; box-shadow:0 0 18px #f5e6c8; }
+    .nc-kicker { margin-top:clamp(4rem,12vh,8rem); color:#f5e6c8; font-size:.68rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; }
+    .nc-layout { display:grid; grid-template-columns:minmax(0,1.04fr) minmax(19rem,.86fr); gap:clamp(2rem,7vw,6.5rem); align-items:center; margin-top:.9rem; }
+    .nc-title { max-width:10ch; margin:.5rem 0 1rem; color:#fff; font:500 clamp(3.2rem,8vw,6.6rem)/.96 Georgia,"Times New Roman",serif; letter-spacing:-.045em; text-wrap:balance; text-shadow:0 8px 40px rgba(0,0,0,.28); }
+    .nc-subtitle { max-width:32rem; margin:0; color:rgba(235,238,245,.84); font:italic clamp(1.25rem,2.6vw,1.7rem)/1.5 Georgia,"Times New Roman",serif; }
+    .nc-storyline { display:flex; align-items:center; gap:.75rem; margin-top:2.2rem; color:#b8bdc8; font-size:.72rem; letter-spacing:.08em; }
+    .nc-storyline::before { content:""; display:block; width:2.6rem; height:1px; background:linear-gradient(90deg,#f5e6c8,transparent); }
+    .nc-card { padding:clamp(1.25rem,3vw,2rem); border:1px solid rgba(245,230,200,.28); border-radius:1.65rem; background:linear-gradient(145deg,rgba(25,29,40,.89),rgba(8,11,19,.88)); box-shadow:0 32px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.08); backdrop-filter:blur(16px); }
+    .nc-card-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; color:rgba(245,230,200,.86); font-size:.65rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    .nc-chapter { color:#abb1bf; white-space:nowrap; }
+    .nc-card h2 { margin:1.1rem 0 .3rem; font:500 clamp(1.55rem,3vw,2rem)/1.2 Georgia,"Times New Roman",serif; }
+    .nc-date { margin:0 0 1.15rem; color:#9da3b1; font-size:.8rem; }
+    .nc-day-marker { display:flex; align-items:baseline; gap:.65rem; margin:.8rem 0 1.25rem; padding:1rem 1.1rem; border:1px solid rgba(255,255,255,.1); border-radius:1rem; background:rgba(4,6,12,.48); }
+    .nc-day-number { color:#f5e6c8; font:600 clamp(1.8rem,5vw,2.7rem)/1 Georgia,"Times New Roman",serif; font-variant-numeric:tabular-nums; }
+    .nc-day-copy { color:#c4c8d1; font-size:.76rem; }
+    .nc-thought { margin-top:1.15rem; padding-top:1.15rem; border-top:1px solid rgba(255,255,255,.1); }
+    .nc-label { display:block; color:rgba(245,230,200,.9); font-size:.64rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    .nc-select { width:100%; min-height:46px; margin-top:.6rem; padding:.65rem .8rem; border:1px solid rgba(255,255,255,.16); border-radius:.85rem; color:#f8fafc; background:#111521; font:inherit; font-size:.85rem; }
+    .nc-select:focus-visible,.nc-button:focus-visible { outline:2px solid #f5e6c8; outline-offset:3px; }
+    .nc-thought-text { min-height:3em; margin:.9rem 0 .35rem; color:#f3eee5; font:italic clamp(1.18rem,2.5vw,1.5rem)/1.4 Georgia,"Times New Roman",serif; }
+    .nc-chat { margin-top:1.2rem; padding-top:1.15rem; border-top:1px solid rgba(255,255,255,.1); }
+    .nc-chat-title { margin:0 0 .3rem; color:#f5e6c8; font:500 1.3rem/1.25 Georgia,"Times New Roman",serif; }
+    .nc-chat-intro { margin:0 0 .7rem; color:#aab0bd; font-size:.73rem; line-height:1.5; }
+    .nc-chat-log { display:flex; max-height:13rem; flex-direction:column; gap:.55rem; overflow:auto; padding:.1rem .15rem .45rem; }
+    .nc-chat-bubble { max-width:94%; padding:.65rem .8rem; border:1px solid rgba(255,255,255,.09); border-radius:.9rem .9rem .9rem .25rem; color:#e5e7eb; background:rgba(255,255,255,.045); font-size:.78rem; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .nc-chat-bubble.user { align-self:flex-end; border-color:rgba(245,230,200,.2); border-radius:.9rem .9rem .25rem .9rem; color:#f8edda; background:rgba(245,230,200,.09); }
+    .nc-chat-bubble.assistant { align-self:flex-start; }
+    .nc-textarea { width:100%; min-height:5rem; margin-top:.5rem; resize:vertical; padding:.75rem .85rem; border:1px solid rgba(255,255,255,.14); border-radius:.9rem; color:#f8fafc; background:#10131d; font:inherit; font-size:.82rem; line-height:1.5; }
+    .nc-textarea::placeholder { color:#858c9a; }
+    .nc-textarea:focus-visible { outline:2px solid #f5e6c8; outline-offset:2px; }
+    .nc-chat-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.6rem; }
+    .nc-chat-actions .nc-button { min-height:40px; padding:.6rem .8rem; font-size:.7rem; }
+    .nc-status,.nc-note { color:#9ba1ae; font-size:.68rem; line-height:1.55; }
+    .nc-note { margin:.55rem 0 0; }
+    .nc-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin-top:1.35rem; }
+    .nc-button { display:inline-flex; min-height:46px; align-items:center; justify-content:center; gap:.55rem; padding:.7rem 1rem; border:1px solid rgba(245,230,200,.36); border-radius:999px; color:#f5e6c8; background:rgba(255,255,255,.045); font-family:inherit; font-size:.75rem; font-weight:600; line-height:1.2; cursor:pointer; transition:background .2s ease,transform .2s ease,border-color .2s ease; }
+    .nc-button:hover { transform:translateY(-2px); background:rgba(255,255,255,.1); border-color:rgba(245,230,200,.65); }
+    .nc-button:disabled { cursor:wait; opacity:.58; transform:none; }
+    .nc-button-primary { color:#10131b; background:linear-gradient(120deg,#f5e6c8,#fff4d7); border-color:transparent; box-shadow:0 8px 25px rgba(245,230,200,.12); }
+    .nc-button-primary:hover { background:#fff3d5; }
+    @media(max-width:760px) { .nc-shell { width:min(100% - 1.4rem,36rem); padding-top:1rem; } .nc-layout { grid-template-columns:1fr; gap:2rem; margin-top:.7rem; } .nc-kicker { margin-top:3.5rem; } .nc-title { max-width:9ch; font-size:clamp(3.15rem,15vw,5rem); } .nc-card { padding:1.1rem; } .nc-unit { padding:.75rem .15rem .65rem; } }
+    @media(prefers-reduced-motion:reduce) { .next-chapter-view *, .next-chapter-view *::before, .next-chapter-view *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
   </style>
 </head>
 <body class="bg-[#05070d] text-slate-50 relative selection:bg-amber-300/25 selection:text-white">
+
+  <section id="nextChapterView" class="next-chapter-view" aria-labelledby="nextChapterTitle">
+    <div class="nc-shell">
+      <div class="nc-topline"><span class="nc-mark">A keepsake for Hrishirich</span><span id="ncEdition" class="nc-status">CHAPTER 25 · IN PROGRESS</span></div>
+      <div class="nc-kicker" id="ncKicker">MAKE ROOM FOR THE MOMENTS</div>
+      <div class="nc-layout">
+        <div>
+          <h1 class="nc-title" id="nextChapterTitle">Chapter 25 is still unfolding.</h1>
+          <p class="nc-subtitle" id="ncSubtitle">Enjoy each moment: good ideas, small victories, music, and quiet rituals all belong here.</p>
+          <div class="nc-storyline" id="ncStoryline">The best parts are still being written</div>
+        </div>
+        <section class="nc-card" aria-labelledby="ncThoughtTitle">
+          <div class="nc-card-head"><span id="ncChapterDate">DECEMBER 13</span><span id="ncChapter" class="nc-chapter">CHAPTER 25</span></div>
+          <h2 id="ncThoughtTitle">A thought for today</h2>
+          <p id="ncBirthdayDate" class="nc-date">Day 7 · One good moment at a time.</p>
+          <div class="nc-day-marker" aria-label="Current day in the chapter"><strong id="ncDayNumber" class="nc-day-number">07</strong><span class="nc-day-copy">day of this chapter<br />and still unfolding</span></div>
+          <div class="nc-thought">
+            <label class="nc-label" for="ncFocus">Shape today’s thought</label>
+            <select class="nc-select" id="ncFocus">
+              <option value="daily">A little encouragement for today</option>
+              <option value="creative">Creativity, writing &amp; ideas</option>
+              <option value="ambition">Work goals &amp; steady progress</option>
+              <option value="calm">A calm reset</option>
+              <option value="confidence">Confidence &amp; self-trust</option>
+              <option value="joy">Music, movement &amp; joy</option>
+            </select>
+            <p id="ncThought" class="nc-thought-text" aria-live="polite">A new chapter is built one small, brave choice at a time.</p>
+            <p id="ncThoughtStatus" class="nc-status" role="status"></p>
+            <p class="nc-note">Your thought stays the same when you return today. Add a note below to reflect on it or rewrite it.</p>
+          </div>
+          <div class="nc-chat">
+            <h3 class="nc-chat-title">What’s on your mind, Hrishirich?</h3>
+            <p class="nc-chat-intro">Share a small win, a hope, a worry, or something you want to remember.</p>
+            <div id="ncChatLog" class="nc-chat-log" aria-live="polite" aria-label="Today’s reflection conversation"></div>
+            <label class="nc-label" for="ncNote">Your thought</label>
+            <textarea id="ncNote" class="nc-textarea" maxlength="600" placeholder="Today, I’ve been thinking about…"></textarea>
+            <div class="nc-chat-actions">
+              <button id="ncReflectButton" class="nc-button nc-button-primary" type="button">Share &amp; reflect</button>
+              <button id="ncRewriteButton" class="nc-button" type="button">Rewrite today’s thought</button>
+            </div>
+            <p id="ncChatStatus" class="nc-status" role="status"></p>
+            <p class="nc-note">Your note helps shape a thoughtful reply and is saved with today’s reflection. Share only what feels comfortable.</p>
+          </div>
+          <div class="nc-actions"><button id="openBirthdayKeepsake" class="nc-button nc-button-primary" type="button">Revisit the birthday keepsake <span aria-hidden="true">↗</span></button></div>
+        </section>
+      </div>
+    </div>
+  </section>
+  <script>
+    (() => {
+      const india = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit' });
+      const parts = Object.fromEntries(india.formatToParts(new Date()).map((p) => [p.type,p.value]));
+      const year = Number(parts.year), month = Number(parts.month), day = Number(parts.day);
+      const isBirthday = month === 12 && day === 13;
+      const birthdayOrdinal = Date.UTC(year, 11, 13) / 86400000;
+      const todayOrdinal = Date.UTC(year, month - 1, day) / 86400000;
+      const chapterStartYear = todayOrdinal >= birthdayOrdinal ? year : year - 1;
+      const chapter = 25 + chapterStartYear - 2026;
+      const chapterDay = todayOrdinal - Date.UTC(chapterStartYear, 11, 13) / 86400000 + 1;
+      const todayLabel = new Intl.DateTimeFormat('en-IN', { timeZone:'Asia/Kolkata', day:'numeric', month:'long', year:'numeric' }).format(new Date());
+      const el = (id) => document.getElementById(id);
+      el('ncEdition').textContent = isBirthday ? `CHAPTER ${chapter} · HER DAY` : `CHAPTER ${chapter} · IN PROGRESS`;
+      el('ncKicker').textContent = isBirthday ? 'A DAY MADE FOR CELEBRATING' : 'MAKE ROOM FOR THE MOMENTS';
+      el('nextChapterTitle').textContent = isBirthday ? `Chapter ${chapter} begins today.` : `Chapter ${chapter} is still unfolding.`;
+      el('ncSubtitle').textContent = 'Enjoy each moment: good ideas, small victories, music, and quiet rituals all belong here.';
+      el('ncStoryline').textContent = 'The best parts are still being written';
+      el('ncChapter').textContent = `CHAPTER ${chapter}`;
+      el('ncChapterDate').textContent = todayLabel.toUpperCase();
+      el('ncDayNumber').textContent = String(chapterDay).padStart(2,'0');
+      el('ncBirthdayDate').textContent = `Day ${chapterDay} · ${todayLabel} · One moment at a time.`;
+      document.title = `Chapter ${chapter} · Every Moment Counts`;
+      const fallbackThoughts = [
+        'A thoughtful mind and a brave heart can make room for more than one dream.',
+        'You do not have to see the whole path to take the next good step.',
+        'The things you create carry a little of the care you put into them.',
+        'Rest can be part of the plan; even the brightest ideas need quiet.',
+        'Your sharpest strength is the way you keep curiosity beside ambition.',
+        'A song, a sketch, a kind word: small moments can turn a day around.',
+        'Keep making space for the work that feels most like you.',
+        'Progress is still progress when it arrives gently.',
+        'You can be grounded in what matters and bold about what comes next.',
+        'There is no single pace for becoming who you want to be.',
+        'You do not need a perfect plan—just one honest step at a time.',
+        'Some of the best ideas arrive when you give yourself room to breathe.',
+        'Let today hold one small thing that makes you feel hopeful.'
+      ];
+      let activeRequest = 0;
+      const supabaseUrl = 'https://jpiinwfqkqhmtprexakx.supabase.co';
+      const supabasePublishableKey = 'sb_publishable_zc__lWYiTwpu8tq6c2m-KQ_3b0LJDHh';
+      const authStorageKey = 'hrishirich-supabase-anonymous-session-v1';
+      let activeAuthSession = null;
+      let authSessionPromise = null;
+      function storeAuthSession(payload) {
+        if (!payload?.access_token || !payload?.refresh_token || !payload?.user?.id) throw new Error('Anonymous sign-in did not return a session.');
+        activeAuthSession = {
+          accessToken: payload.access_token,
+          refreshToken: payload.refresh_token,
+          userId: payload.user.id,
+          expiresAt: Date.now() + Math.max(60, Number(payload.expires_in) || 3600) * 1000,
+        };
+        localStorage.setItem(authStorageKey, JSON.stringify(activeAuthSession));
+        return activeAuthSession;
+      }
+      async function authPost(path, body) {
+        const response = await fetch(`${supabaseUrl}/auth/v1/${path}`, {
+          method:'POST', headers:{ apikey:supabasePublishableKey, 'Content-Type':'application/json' },
+          body:JSON.stringify(body), cache:'no-store'
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.msg || payload.message || payload.error_description || 'Anonymous sign-in is unavailable.');
+        return payload;
+      }
+      async function getSupabaseSession() {
+        if (activeAuthSession && activeAuthSession.expiresAt > Date.now() + 60000) return activeAuthSession;
+        if (authSessionPromise) return authSessionPromise;
+        authSessionPromise = (async () => {
+          let saved = null;
+          try { saved = JSON.parse(localStorage.getItem(authStorageKey) || 'null'); } catch (_) {}
+          if (saved?.accessToken && saved?.refreshToken && saved.expiresAt > Date.now() + 60000) {
+            activeAuthSession = saved; return saved;
+          }
+          if (saved?.refreshToken) {
+            try { return storeAuthSession(await authPost('token?grant_type=refresh_token', { refresh_token:saved.refreshToken })); }
+            catch (_) { localStorage.removeItem(authStorageKey); activeAuthSession = null; }
+          }
+          return storeAuthSession(await authPost('signup', { data:{} }));
+        })();
+        try { return await authSessionPromise; }
+        finally { authSessionPromise = null; }
+      }
+      function showFallback() {
+        const index = Math.floor(Date.UTC(year,month-1,day)/86400000) % fallbackThoughts.length;
+        el('ncThought').textContent = fallbackThoughts[index];
+      }
+      function renderMessages(messages) {
+        const log = el('ncChatLog'); log.replaceChildren();
+        (Array.isArray(messages) ? messages : []).slice(-16).forEach((message) => {
+          if (!message || !['user','assistant'].includes(message.role) || typeof message.content !== 'string') return;
+          const bubble = document.createElement('div');
+          bubble.className = `nc-chat-bubble ${message.role}`;
+          bubble.setAttribute('aria-label', message.role === 'user' ? 'Your thought' : 'A reflection');
+          bubble.textContent = message.content;
+          log.appendChild(bubble);
+        });
+        log.scrollTop = log.scrollHeight;
+      }
+      async function loadDailyReflection() {
+        const thisRequest = ++activeRequest;
+        el('ncThoughtStatus').textContent = 'Bringing today’s thought back…';
+        try {
+          const session = await getSupabaseSession();
+          const response = await fetch('/api/daily-thought', {
+            method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' },
+            cache:'no-store', body:JSON.stringify({ action:'start', date:`${parts.year}-${parts.month}-${parts.day}`, focus:el('ncFocus').value, accessToken:session.accessToken })
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'The reflection is unavailable.');
+          if (thisRequest !== activeRequest) return;
+          el('ncThought').textContent = data.thought;
+          renderMessages(data.messages);
+          el('ncThoughtStatus').textContent = 'Today’s thought is saved. It will stay the same when you return today.';
+          el('ncChatStatus').textContent = '';
+        } catch (_) {
+          if (thisRequest !== activeRequest) return;
+          showFallback();
+          el('ncThoughtStatus').textContent = 'Your saved reflection is unavailable right now. You can try again in a moment.';
+          el('ncChatStatus').textContent = 'Your note will stay in the box until it can be saved.';
+        }
+      }
+      async function sendReflection(action) {
+        const note = el('ncNote').value.trim();
+        if (action === 'reflect' && !note) { el('ncChatStatus').textContent = 'Write a little thought first, then share it.'; el('ncNote').focus(); return; }
+        const thisRequest = ++activeRequest;
+        const buttons = [el('ncReflectButton'),el('ncRewriteButton')];
+        buttons.forEach((button) => { button.disabled = true; });
+        el('ncNote').disabled = true;
+        el('ncFocus').disabled = true;
+        el('ncChatStatus').textContent = action === 'rewrite' ? 'Finding a fresh way to say it…' : 'Thinking with you…';
+        try {
+          const session = await getSupabaseSession();
+          const response = await fetch('/api/daily-thought', {
+            method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' },
+            body:JSON.stringify({ action, date:`${parts.year}-${parts.month}-${parts.day}`, focus:el('ncFocus').value, accessToken:session.accessToken, note })
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'The reflection could not be saved.');
+          if (thisRequest !== activeRequest) return;
+          el('ncThought').textContent = data.thought;
+          renderMessages(data.messages);
+          if (action === 'reflect') el('ncNote').value = '';
+          el('ncChatStatus').textContent = 'Saved for today. You can come back to this conversation on this browser.';
+          el('ncThoughtStatus').textContent = 'Today’s thought is saved.';
+        } catch (_) {
+          if (thisRequest !== activeRequest) return;
+          el('ncChatStatus').textContent = 'That note could not be saved just now. It is still in the box—please try again.';
+        } finally {
+          buttons.forEach((button) => { button.disabled = false; });
+          el('ncNote').disabled = false;
+          el('ncFocus').disabled = false;
+        }
+      }
+      el('ncFocus').addEventListener('change',loadDailyReflection);
+      el('ncReflectButton').addEventListener('click',() => sendReflection('reflect'));
+      el('ncRewriteButton').addEventListener('click',() => sendReflection('rewrite'));
+      el('ncNote').addEventListener('keydown',(event) => {
+        if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') sendReflection('reflect');
+      });
+      showFallback(); loadDailyReflection();
+      function showBirthdayKeepsake() {
+        el('nextChapterView').hidden = true; el('birthdayKeepsakeExperience').hidden = false;
+        document.body.classList.add('showBirthdayKeepsake'); window.scrollTo(0,0);
+        history.pushState(null,'',`${location.pathname}${location.search}#birthday-keepsake`);
+        window.dispatchEvent(new Event('birthday-keepsake:show'));
+      }
+      function showNextChapter() {
+        el('birthdayKeepsakeExperience').hidden = true; el('nextChapterView').hidden = false;
+        document.body.classList.remove('showBirthdayKeepsake'); window.scrollTo(0,0);
+        history.replaceState(null,'',`${location.pathname}${location.search}`);
+      }
+      el('openBirthdayKeepsake').addEventListener('click',showBirthdayKeepsake);
+      document.addEventListener('click', (event) => {
+        if (event.target.closest('#returnToNextChapter')) showNextChapter();
+      });
+      window.addEventListener('popstate', () => {
+        if (location.hash === '#birthday-keepsake') showBirthdayKeepsake();
+        else showNextChapter();
+      });
+    })();
+  </script>
+
+  <div id="birthdayKeepsakeExperience" hidden>
 
   <!-- =======================================================================
        1. PERSISTENT THREE.JS 3D FULL MOON, STARFIELD & CELESTIAL BALLOONS
@@ -579,6 +867,10 @@
         <p class="font-cormorant italic text-xl sm:text-2xl text-slate-200/90 max-w-xl mx-auto mt-2">
           “A quiet tribute to the calm strength and sharp mind of Hrishirich.”
         </p>
+
+        <button id="returnToNextChapter" type="button" class="mt-4 inline-flex min-h-[42px] items-center gap-2 rounded-full border border-champagne/30 bg-white/[.04] px-4 py-2 text-xs font-medium text-champagne/90 transition-colors hover:bg-white/10">
+          Return to Chapter 25 <span aria-hidden="true">↗</span>
+        </button>
 
         <!-- Interactive Luxury Midnight-Velvet & Champagne-Silver Gift Box -->
         <div id="luxuryGiftStage" class="gift-stage relative my-8 sm:my-10 flex flex-col items-center">
@@ -2915,14 +3207,22 @@
 
       }
 
+      let keepsakeBackgroundInitialized = false;
+      function activateKeepsakeBackground() {
+        if (keepsakeBackgroundInitialized) return;
+        keepsakeBackgroundInitialized = true;
+        try { initFireworksCanvas(); } catch (error) { console.warn('Fireworks unavailable:', error); }
+        try { initThreeFullMoonBackground(); } catch (error) { console.warn('3D moon background unavailable:', error); }
+      }
+      window.addEventListener('birthday-keepsake:show', activateKeepsakeBackground);
       window.addEventListener('load', () => {
         // Bind interactive controls first so a WebGL/canvas failure cannot disable the page.
         bindAllEvents();
         applyVersionState('v2');
-        try { initFireworksCanvas(); } catch (error) { console.warn('Fireworks unavailable:', error); }
-        try { initThreeFullMoonBackground(); } catch (error) { console.warn('3D moon background unavailable:', error); }
+        if (!document.getElementById('birthdayKeepsakeExperience').hidden) activateKeepsakeBackground();
       });
     })();
   </script>
+  </div>
 </body>
 </html>
